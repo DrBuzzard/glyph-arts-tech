@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Library · Notes, eBooks &amp; Resources | Glyph Arts &amp; Technology</title>
+<meta name="description" content="The Glyph Arts &amp; Technology library: course notes and handouts, downloadable ebooks and PDFs, and a curated set of external resources for physics, engineering, and making."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="assets/config.js"></script>
+<link href="assets/styles.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin h-xl">
+<div class="flex items-center gap-sm">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+</div>
+<nav class="hidden lg:flex gap-lg">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="courses.html">COURSES</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="art-design.html">ART</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="workshops.html">WORKSHOPS</a>
+<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="library.html">LIBRARY</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="contact.html">CONTACT</a>
+</nav>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
+<a class="block px-margin py-sm font-code text-code uppercase hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row h-[calc(100vh-48px)] overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
+<div class="px-md mb-lg">
+<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
+<div class="h-[1px] bg-on-background w-full mt-xs"></div>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="flex flex-col">
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                        HOME
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="courses.html">
+<span class="material-symbols-outlined" data-icon="function">function</span>
+                        PHYSICS + ENG
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+                        ART + DESIGN
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="digital-fab.html">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        DIGITAL_FAB
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
+<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
+                        TRADITIONAL_CRAFT
+                    </a>
+<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        LIBRARY
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        ABOUT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+                        CONTACT
+                    </a>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<div class="border border-on-background p-sm bg-surface-container">
+<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto technical-grid p-margin">
+<div class="max-w-5xl mx-auto space-y-gutter">
+<!-- Page header -->
+<div class="bento-card p-lg">
+<span class="bg-primary text-on-primary px-xs py-[2px] font-code text-[10px] uppercase mb-sm inline-block">DIR: /LIBRARY</span>
+<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">Library</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">A working reference shelf: our own course notes, the historical stacks that carry the old trade knowledge, and a curated set of outside resources. Free to use. Bookmark it.</p>
+</div>
+<!-- Section: Notes & handouts -->
+<div class="bento-card overflow-hidden" id="notes">
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">NOTES // HANDOUTS</h2>
+<span class="font-code text-xs text-secondary-fixed">GLYPH_ORIGINAL</span>
+</div>
+<div class="p-lg">
+<p class="font-body-md text-body-md text-on-surface-variant mb-md max-w-3xl">Lecture notes, reference sheets, and worksheets written for our courses. Grouped by course; new material posts here as each course comes online.</p>
+<div class="space-y-md">
+<!-- Machine Design group -->
+<div class="border border-on-background">
+<div class="bg-surface-container px-md py-sm flex items-center justify-between">
+<span class="font-code text-code uppercase font-bold">Machine Design</span>
+<a class="font-code text-[10px] uppercase text-secondary hover:underline" href="machine-design.html">VIEW_COURSE →</a>
+</div>
+<!-- TODO: swap PENDING_UPLOAD spans for <a href="assets/library/....pdf" download> once files are added -->
+<div class="divide-y divide-outline-variant font-code text-code">
+<a href="machine-design-notes.html" class="flex items-center justify-between px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="function">function</span> Ch.1 · Kinematics &amp; Mechanisms // Notes</span>
+<span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">LIVE →</span>
+</a>
+<a href="machine-design-notes.html?doc=machine-design-ch2" class="flex items-center justify-between px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="timeline">timeline</span> Ch.2 · Position Analysis &amp; Vector Loops // Notes</span>
+<span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">LIVE →</span>
+</a>
+<a href="machine-design-notes.html?doc=machine-design-ch3" class="flex items-center justify-between px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="speed">speed</span> Ch.3 · Velocity Analysis // Notes</span>
+<span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">LIVE →</span>
+</a>
+<a href="machine-design-notes.html?doc=machine-design-ch4" class="flex items-center justify-between px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="factory">factory</span> Ch.4 · Shop Kinematics: Reading the Old Machines // Notes</span>
+<span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">LIVE →</span>
+</a>
+<div class="flex items-center justify-between px-md py-sm">
+<span class="text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-secondary" data-icon="description">description</span> Mechanical Design Basics // Notes</span>
+<span class="text-on-surface-variant text-[10px] uppercase">PENDING_UPLOAD</span>
+</div>
+<div class="flex items-center justify-between px-md py-sm">
+<span class="text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-secondary" data-icon="description">description</span> Machine Elements // Reference Sheet</span>
+<span class="text-on-surface-variant text-[10px] uppercase">PENDING_UPLOAD</span>
+</div>
+<div class="flex items-center justify-between px-md py-sm">
+<span class="text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-secondary" data-icon="description">description</span> Forward &amp; Inverse Kinematics // Notes</span>
+<span class="text-on-surface-variant text-[10px] uppercase">PENDING_UPLOAD</span>
+</div>
+<div class="flex items-center justify-between px-md py-sm">
+<span class="text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-secondary" data-icon="description">description</span> Kinematics Worksheet + Solutions</span>
+<span class="text-on-surface-variant text-[10px] uppercase">PENDING_UPLOAD</span>
+</div>
+</div>
+</div>
+<p class="font-code text-[10px] uppercase text-on-surface-variant opacity-70">More courses &amp; notes added as they come online.</p>
+</div>
+</div>
+</div>
+<!-- Section: eBooks & PDFs -->
+<div class="bento-card overflow-hidden" id="ebooks">
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">EBOOKS // PDFS</h2>
+<span class="font-code text-xs text-secondary-fixed">DOWNLOADABLE</span>
+</div>
+<div class="p-lg">
+<p class="font-body-md text-body-md text-on-surface-variant mb-md max-w-3xl">Longer-form guides and books we host for download. (Files live in <span class="font-code text-xs">assets/library/</span> once added.)</p>
+<!-- TODO: replace PENDING_UPLOAD rows with real <a download> links -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter font-code text-code">
+<div class="border border-on-background px-md py-md flex items-center justify-between">
+<span class="text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-secondary" data-icon="menu_book">menu_book</span> Field Guide to Machine Elements</span>
+<span class="text-on-surface-variant text-[10px] uppercase">PENDING</span>
+</div>
+<div class="border border-on-background px-md py-md flex items-center justify-between">
+<span class="text-on-surface flex items-center gap-sm"><span class="material-symbols-outlined text-secondary" data-icon="menu_book">menu_book</span> Shop Math &amp; Trig Primer</span>
+<span class="text-on-surface-variant text-[10px] uppercase">PENDING</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: The historical stacks (Glyph thesis) -->
+<div class="bento-card overflow-hidden" id="stacks" data-reveal>
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">THE_STACKS // 1876-1941</h2>
+<span class="font-code text-xs text-secondary-fixed">GLYPH_THESIS</span>
+</div>
+<div class="p-lg space-y-md">
+<p class="font-body-md text-body-md text-on-surface max-w-3xl">America&#39;s manufacturing gap is a skills gap. The die makers, tool makers, and pattern makers who built the last century trained in local shops and by correspondence course. That network of shops is gone. Its curriculum is not.</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">The books below trained the machinists of 1876 to 1941. They are in the public domain, scanned, and free to read. Use them the Glyph way: keep the book on one screen and CAD on the other. Model the parts you read about. Simulate what the author could only describe. The old method plus the modern tool closes the gap. <a class="text-secondary underline" href="machine-design-notes.html?doc=machine-design-ch4">Chapter 4 of the Machine Design notes</a> analyzes the machines in these books with the kinematics of Chapters 1 to 3.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<div class="border border-on-background p-md">
+<div class="flex items-center justify-between mb-xs"><span class="font-code text-[10px] uppercase text-secondary font-bold">01 // START</span></div>
+<p class="font-label-md text-label-md font-bold uppercase mb-xs">How to Run a Lathe</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Learn the first machine. Every part in these stacks meets a lathe at some point.</p>
+</div>
+<div class="border border-on-background p-md">
+<div class="flex items-center justify-between mb-xs"><span class="font-code text-[10px] uppercase text-secondary font-bold">02 // BENCH</span></div>
+<p class="font-label-md text-label-md font-bold uppercase mb-xs">The Complete Practical Machinist</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Vise work, drilling, and hand skills. The hands learn before the spindle turns.</p>
+</div>
+<div class="border border-on-background p-md">
+<div class="flex items-center justify-between mb-xs"><span class="font-code text-[10px] uppercase text-secondary font-bold">03 // DEEP_CUT</span></div>
+<p class="font-label-md text-label-md font-bold uppercase mb-xs">Turning and Boring + Modern American Lathe Practice</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Speeds, feeds, thread cutting, and taper work, in full depth.</p>
+</div>
+<div class="border border-on-background p-md">
+<div class="flex items-center justify-between mb-xs"><span class="font-code text-[10px] uppercase text-secondary font-bold">04 // MEASURE</span></div>
+<p class="font-label-md text-label-md font-bold uppercase mb-xs">Accurate Tool Work</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Fits, gauges, and tolerances. Precision is a procedure, not a talent.</p>
+</div>
+<div class="border border-on-background p-md">
+<div class="flex items-center justify-between mb-xs"><span class="font-code text-[10px] uppercase text-secondary font-bold">05 // INTERCHANGE</span></div>
+<p class="font-label-md text-label-md font-bold uppercase mb-xs">American Tool Making</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Jigs and fixtures make parts repeatable. Model each one in CAD as you read.</p>
+</div>
+<div class="border border-on-background p-md">
+<div class="flex items-center justify-between mb-xs"><span class="font-code text-[10px] uppercase text-secondary font-bold">06 // THE_CRAFT</span></div>
+<p class="font-label-md text-label-md font-bold uppercase mb-xs">Dies + Punches, Dies and Tools</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Die making, the endgame. The skill the gap is named for.</p>
+</div>
+</div>
+<div class="space-y-md">
+<div class="border border-on-background">
+<div class="bg-surface-container px-md py-sm flex items-center justify-between">
+<span class="font-code text-code uppercase font-bold">Die &amp; Toolmaking</span>
+<span class="font-code text-[10px] uppercase text-on-surface-variant">The core of the gap</span>
+</div>
+<div class="divide-y divide-outline-variant font-code text-code">
+<a href="https://archive.org/details/diestheirconstru00woodrich" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="construction">construction</span> <span class="truncate">Dies: Their Construction and Use <span class="opacity-60">/ J.V. Woodworth</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1902</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/punchesdiesandt00woodgoog" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="construction">construction</span> <span class="truncate">Punches, Dies and Tools for Manufacturing in Presses <span class="opacity-60">/ J.V. Woodworth</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1907</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/americantoolmaki00wood" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="precision_manufacturing">precision_manufacturing</span> <span class="truncate">American Tool Making &amp; Interchangeable Manufacturing <span class="opacity-60">/ J.V. Woodworth</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1905</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/accuratetoolwor00stangoog" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="straighten">straighten</span> <span class="truncate">Accurate Tool Work <span class="opacity-60">/ Goodrich &amp; Stanley</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1908</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/in.ernet.dli.2015.1740" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="construction">construction</span> <span class="truncate">Die Design and Diemaking Practice <span class="opacity-60">/ F.D. Jones</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1941</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+</div>
+</div>
+<div class="border border-on-background">
+<div class="bg-surface-container px-md py-sm flex items-center justify-between">
+<span class="font-code text-code uppercase font-bold">Machine-Shop Practice</span>
+<span class="font-code text-[10px] uppercase text-on-surface-variant">The general craft</span>
+</div>
+<div class="divide-y divide-outline-variant font-code text-code">
+<a href="https://archive.org/details/completepractic01rosegoog" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="handyman">handyman</span> <span class="truncate">The Complete Practical Machinist <span class="opacity-60">/ Joshua Rose</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1876</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/modern-machine-shop-practice-vol-1" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="handyman">handyman</span> <span class="truncate">Modern Machine-Shop Practice, Vol. 1 <span class="opacity-60">/ Joshua Rose</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1887</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/modern-machine-shop-practice-vol-2" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="handyman">handyman</span> <span class="truncate">Modern Machine-Shop Practice, Vol. 2 <span class="opacity-60">/ Joshua Rose</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1887</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/shopkinks00grim" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="tips_and_updates">tips_and_updates</span> <span class="truncate">Shop Kinks <span class="opacity-60">/ Robert Grimshaw</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1896</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+</div>
+</div>
+<div class="border border-on-background">
+<div class="bg-surface-container px-md py-sm flex items-center justify-between">
+<span class="font-code text-code uppercase font-bold">Lathe Work</span>
+<span class="font-code text-[10px] uppercase text-on-surface-variant">The first machine</span>
+</div>
+<div class="divide-y divide-outline-variant font-code text-code">
+<a href="https://archive.org/details/how_to_run_a_lathe_1934" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="cyclone">cyclone</span> <span class="truncate">How to Run a Lathe <span class="opacity-60">/ South Bend Lathe Works</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1934</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/modernamericanla00perrrich" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="cyclone">cyclone</span> <span class="truncate">Modern American Lathe Practice <span class="opacity-60">/ O.E. Perrigo</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1907</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/turningandborin00jonegoog" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="cyclone">cyclone</span> <span class="truncate">Turning and Boring <span class="opacity-60">/ Franklin D. Jones</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1914</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+</div>
+</div>
+<div class="border border-on-background">
+<div class="bg-surface-container px-md py-sm flex items-center justify-between">
+<span class="font-code text-code uppercase font-bold">Forge &amp; Foundry</span>
+<span class="font-code text-[10px] uppercase text-on-surface-variant">Hot work</span>
+</div>
+<div class="divide-y divide-outline-variant font-code text-code">
+<a href="https://archive.org/details/practicalblacksm01richuoft" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="local_fire_department">local_fire_department</span> <span class="truncate">Practical Blacksmithing, Vol. 1 <span class="opacity-60">/ M.T. Richardson</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1889</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/elementaryforgep00harc" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="local_fire_department">local_fire_department</span> <span class="truncate">Elementary Forge Practice <span class="opacity-60">/ R.H. Harcourt</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1917</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/patternmakingman00ritcuoft" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="view_in_ar">view_in_ar</span> <span class="truncate">Pattern Making <span class="opacity-60">/ Ritchey</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1908</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/machinemoldingfo00inteuoft" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="view_in_ar">view_in_ar</span> <span class="truncate">Machine Molding &amp; Foundry Appliances (ICS) <span class="opacity-60">/ Int. Correspondence Schools</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1906</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+</div>
+</div>
+<div class="border border-on-background">
+<div class="bg-surface-container px-md py-sm flex items-center justify-between">
+<span class="font-code text-code uppercase font-bold">Handbooks &amp; Trade Courses</span>
+<span class="font-code text-[10px] uppercase text-on-surface-variant">Data and curricula</span>
+</div>
+<div class="divide-y divide-outline-variant font-code text-code">
+<a href="https://archive.org/details/americanmachinis00colv" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="menu_book">menu_book</span> <span class="truncate">American Machinists&#39; Handbook <span class="opacity-60">/ Colvin &amp; Stanley</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1914</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/handbooksmallto00obergoog" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="menu_book">menu_book</span> <span class="truncate">Handbook of Small Tools <span class="opacity-60">/ Erik Oberg</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1908</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+<a href="https://archive.org/details/shopandfoundryp00unkngoog" target="_blank" rel="noopener" class="flex items-center justify-between gap-sm px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
+<span class="text-on-surface group-hover:text-on-secondary flex items-center gap-sm min-w-0"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="school">school</span> <span class="truncate">Shop and Foundry Practice (ICS) <span class="opacity-60">/ Int. Correspondence Schools</span></span></span>
+<span class="flex items-center gap-sm shrink-0"><span class="text-on-surface-variant group-hover:text-on-secondary text-[10px]">1901</span><span class="text-secondary group-hover:text-on-secondary text-[10px] uppercase font-bold">READ →</span></span>
+</a>
+</div>
+</div>
+</div>
+<p class="font-code text-[10px] uppercase text-on-surface-variant opacity-70">All links open scans at the Internet Archive. Public-domain era editions.</p>
+</div>
+</div>
+<!-- Section: Curated external resources -->
+<div class="bento-card overflow-hidden" id="external">
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">EXTERNAL // CURATED</h2>
+<span class="font-code text-xs text-secondary-fixed">OFF_SITE</span>
+</div>
+<div class="p-lg">
+<p class="font-body-md text-body-md text-on-surface-variant mb-md max-w-3xl">Outside resources we point students to: free courseware, references, and the standard texts. Links open off-site.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<a href="https://ocw.mit.edu" target="_blank" rel="noopener" class="border border-on-background p-md hover:bg-secondary hover:text-on-secondary transition-colors group">
+<div class="flex items-center justify-between mb-xs">
+<span class="font-label-md text-label-md font-bold uppercase">MIT OpenCourseWare</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">Free full courses in physics, mechanical engineering, and math: lectures, notes, and problem sets.</p>
+</a>
+<a href="https://www.khanacademy.org" target="_blank" rel="noopener" class="border border-on-background p-md hover:bg-secondary hover:text-on-secondary transition-colors group">
+<div class="flex items-center justify-between mb-xs">
+<span class="font-label-md text-label-md font-bold uppercase">Khan Academy</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">Approachable primers on physics, trigonometry, and calculus. Good for filling gaps.</p>
+</a>
+<a href="https://www.engineeringtoolbox.com" target="_blank" rel="noopener" class="border border-on-background p-md hover:bg-secondary hover:text-on-secondary transition-colors group">
+<div class="flex items-center justify-between mb-xs">
+<span class="font-label-md text-label-md font-bold uppercase">The Engineering ToolBox</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">Material properties, fasteners, threads, and quick engineering reference tables.</p>
+</a>
+<a href="https://www.coursera.org/specializations/modernrobotics" target="_blank" rel="noopener" class="border border-on-background p-md hover:bg-secondary hover:text-on-secondary transition-colors group">
+<div class="flex items-center justify-between mb-xs">
+<span class="font-label-md text-label-md font-bold uppercase">Modern Robotics (Lynch &amp; Park)</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">The kinematics course/text behind our Machine Design arm work: forward and inverse kinematics, done right.</p>
+</a>
+</div>
+<div class="mt-md border-t border-outline-variant pt-md">
+<p class="font-code text-[10px] uppercase text-on-surface-variant mb-sm">Recommended texts (find at your library)</p>
+<ul class="font-body-md text-body-md text-on-surface-variant space-y-xs">
+<li>&gt; <span class="text-on-surface">Shigley's Mechanical Engineering Design</span> - Budynas &amp; Nisbett</li>
+<li>&gt; <span class="text-on-surface">Modern Robotics: Mechanics, Planning, and Control</span> - Lynch &amp; Park</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim border-t border-on-background dark:border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-stretch h-xl">
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="courses.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase">COURSES</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+<span class="font-label-sm text-label-sm uppercase">ART</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container p-2 h-full transition-all" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm uppercase">LIBRARY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+<span class="font-label-sm text-label-sm uppercase">CONTACT</span>
+</a>
+</nav>
+<script src="assets/nav.js"></script>
+<script src="assets/reveal.js"></script>
+</body></html>

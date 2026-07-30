@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Study · Color and Light | Glyph Arts &amp; Technology</title>
+<meta name="description" content="Interactive color and light study: a live hue wheel with harmony modes, hue-saturation-value controls, additive and subtractive mixing, and a lit sphere that shows form and value."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="assets/config.js"></script>
+<link href="assets/styles.css" rel="stylesheet"/>
+<script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+    </script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin h-xl">
+<div class="flex items-center gap-sm">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+</div>
+<nav class="hidden lg:flex gap-lg">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="courses.html">COURSES</a>
+<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="art-design.html">ART</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="workshops.html">WORKSHOPS</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="library.html">LIBRARY</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="contact.html">CONTACT</a>
+</nav>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
+<a class="block px-margin py-sm font-code text-code uppercase hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row h-[calc(100vh-48px)] overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
+<div class="px-md mb-lg">
+<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
+<div class="h-[1px] bg-on-background w-full mt-xs"></div>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="flex flex-col">
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                        HOME
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="courses.html">
+<span class="material-symbols-outlined" data-icon="function">function</span>
+                        PHYSICS + ENG
+                    </a>
+<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+                        ART + DESIGN
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="digital-fab.html">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        DIGITAL_FAB
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
+<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
+                        TRADITIONAL_CRAFT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        LIBRARY
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        ABOUT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+                        CONTACT
+                    </a>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<div class="border border-on-background p-sm bg-surface-container">
+<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto technical-grid p-margin">
+<div class="max-w-4xl mx-auto space-y-gutter">
+<!-- Breadcrumb + header -->
+<div class="bento-card p-lg">
+<div class="flex items-center gap-xs font-code text-[10px] uppercase text-on-surface-variant mb-sm">
+<a class="hover:text-secondary" href="art-design.html">/ART</a><span>/</span><span class="text-on-surface">COLOR_LIGHT</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">Color and Light: Interactive Study</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Color has three parts: hue, saturation, and value. Light adds. Pigment subtracts. Use the controls on this page to see each rule work.</p>
+</div>
+<!-- FIG.01 The hue wheel -->
+<div class="bento-card overflow-hidden">
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">FIG.01 // HUE_WHEEL</h2>
+<span class="font-code text-[10px] uppercase opacity-70">Click the wheel to set the hue</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-[auto_1fr]">
+<div class="p-lg flex items-center justify-center hero-canvas border-b md:border-b-0 md:border-r border-outline-variant">
+<canvas id="cw-wheel" width="280" height="280" style="width:280px;height:280px;cursor:pointer" aria-label="Interactive hue wheel"></canvas>
+</div>
+<div class="p-lg">
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Hue is the angle on the wheel. Two hues that sit $180^\circ$ apart are complements. They give the strongest contrast.</p>
+<div class="flex flex-wrap gap-xs mb-md">
+<button data-harm="COMP" class="harm-btn bg-primary text-on-primary font-label-md text-label-md py-xs px-sm uppercase border border-primary">Complement</button>
+<button data-harm="ANALOG" class="harm-btn border border-on-background font-label-md text-label-md py-xs px-sm uppercase hover:bg-on-background hover:text-on-primary transition-colors">Analogous</button>
+<button data-harm="TRIAD" class="harm-btn border border-on-background font-label-md text-label-md py-xs px-sm uppercase hover:bg-on-background hover:text-on-primary transition-colors">Triad</button>
+<button data-harm="SPLIT" class="harm-btn border border-on-background font-label-md text-label-md py-xs px-sm uppercase hover:bg-on-background hover:text-on-primary transition-colors">Split-comp</button>
+</div>
+<div id="cw-swatches" class="flex gap-xs mb-md"></div>
+<div class="border border-on-background bg-surface/85 px-md py-sm font-code text-[11px] inline-block">
+<div class="grid grid-cols-[auto_1fr] gap-x-md gap-y-[2px]">
+<span class="text-on-surface-variant">HUE</span><span class="text-secondary font-bold" id="cw-h">032°</span>
+<span class="text-on-surface-variant">HARMONY</span><span class="text-on-surface" id="cw-harm">COMPLEMENT +180°</span>
+<span class="text-on-surface-variant">HEX</span><span class="text-on-surface font-bold" id="cw-hex">#B45309</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- TRY_IT terminal: hue ring -->
+<div class="bento-card p-0 overflow-hidden" data-reveal>
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">TRY_IT // DRAW_YOUR_OWN_WHEEL</h2>
+<span class="font-code text-[10px] uppercase opacity-70">Edit the code. Press RUN.</span>
+</div>
+<div class="p-sm">
+<div class="term-play" data-name="hue_ring.js" data-code="tp-hue"></div>
+</div>
+</div>
+<script type="text/plain" id="tp-hue">
+// This code drew the ring on the right. Change STEPS to 6 or 60.
+// Change 0.9 (saturation) or 0.95 (value). Then press RUN.
+var STEPS = 36;
+var cx = canvas.width / 2, cy = canvas.height / 2;
+for (var i = 0; i < STEPS; i++) {
+  var a0 = (i / STEPS) * lib.TAU - Math.PI / 2;
+  var a1 = ((i + 0.92) / STEPS) * lib.TAU - Math.PI / 2;
+  ctx.fillStyle = lib.hex(lib.hsv2rgb(i * 360 / STEPS, 0.9, 0.95));
+  ctx.beginPath();
+  ctx.arc(cx, cy, 92, a0, a1);
+  ctx.arc(cx, cy, 56, a1, a0, true);
+  ctx.fill();
+}
+log('ring drawn: ' + STEPS + ' steps');
+</script>
+<!-- FIG.02 HSV -->
+<div class="bento-card overflow-hidden">
+<div class="bg-on-background text-on-primary px-md py-sm">
+<h2 class="font-code text-code uppercase tracking-widest">FIG.02 // HUE_SATURATION_VALUE</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-[220px_1fr]">
+<div class="border-b md:border-b-0 md:border-r border-outline-variant">
+<div id="hsv-swatch" class="w-full h-full min-h-[10rem]"></div>
+</div>
+<div class="p-lg space-y-md">
+<p class="font-body-md text-body-md text-on-surface-variant">Saturation is the strength of the hue. Value is the lightness. Painters control value first, because value shows the form.</p>
+<label class="block font-code text-[10px] uppercase text-on-surface-variant">Hue <span id="hsv-h-out" class="text-secondary font-bold">032°</span>
+<input id="hsv-h" type="range" min="0" max="360" value="32" class="w-full accent-[#aa3000]"/></label>
+<label class="block font-code text-[10px] uppercase text-on-surface-variant">Saturation <span id="hsv-s-out" class="text-secondary font-bold">092%</span>
+<input id="hsv-s" type="range" min="0" max="100" value="92" class="w-full accent-[#aa3000]"/></label>
+<label class="block font-code text-[10px] uppercase text-on-surface-variant">Value <span id="hsv-v-out" class="text-secondary font-bold">071%</span>
+<input id="hsv-v" type="range" min="0" max="100" value="71" class="w-full accent-[#aa3000]"/></label>
+<p class="font-code text-[11px] text-on-surface" id="hsv-calc">HSV(32°, 92%, 71%) → RGB(181, 87, 14) → #B5570E</p>
+</div>
+</div>
+</div>
+<!-- FIG.03 + FIG.04 mixing -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bento-card overflow-hidden">
+<div class="bg-on-background text-on-primary px-md py-sm">
+<h2 class="font-code text-code uppercase tracking-widest">FIG.03 // LIGHT_ADDS</h2>
+</div>
+<div class="relative h-56">
+<canvas id="mix-add" class="absolute inset-0 w-full h-full" aria-label="Additive mixing of red, green, and blue light"></canvas>
+</div>
+<div class="p-md space-y-xs">
+<p class="font-body-md text-body-md text-on-surface-variant">A screen mixes light. Red plus green makes yellow. All three make white.</p>
+<div class="flex gap-md font-code text-[10px] uppercase">
+<label class="flex-1">R <input id="mixr-s" type="range" min="0" max="100" value="100" class="w-full accent-[#aa3000]"/></label>
+<label class="flex-1">G <input id="mixg-s" type="range" min="0" max="100" value="100" class="w-full accent-[#aa3000]"/></label>
+<label class="flex-1">B <input id="mixb-s" type="range" min="0" max="100" value="100" class="w-full accent-[#aa3000]"/></label>
+</div>
+</div>
+</div>
+<div class="bento-card overflow-hidden">
+<div class="bg-on-background text-on-primary px-md py-sm">
+<h2 class="font-code text-code uppercase tracking-widest">FIG.04 // PIGMENT_SUBTRACTS</h2>
+</div>
+<div class="relative h-56">
+<canvas id="mix-sub" class="absolute inset-0 w-full h-full" aria-label="Subtractive mixing of cyan, magenta, and yellow pigment"></canvas>
+</div>
+<div class="p-md space-y-xs">
+<p class="font-body-md text-body-md text-on-surface-variant">Paint and ink absorb light. Cyan absorbs red. Magenta absorbs green. Yellow absorbs blue. All three make near-black.</p>
+<div class="flex gap-md font-code text-[10px] uppercase">
+<label class="flex-1">C <input id="mixc-s" type="range" min="0" max="100" value="100" class="w-full accent-[#aa3000]"/></label>
+<label class="flex-1">M <input id="mixm-s" type="range" min="0" max="100" value="100" class="w-full accent-[#aa3000]"/></label>
+<label class="flex-1">Y <input id="mixy-s" type="range" min="0" max="100" value="100" class="w-full accent-[#aa3000]"/></label>
+</div>
+</div>
+</div>
+</div>
+<!-- FIG.05 form + value -->
+<div class="bento-card overflow-hidden">
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">FIG.05 // LIGHT_ON_FORM</h2>
+<span class="font-code text-[10px] uppercase opacity-70">Drag the slider to move the light</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-[auto_1fr]">
+<div class="p-lg flex items-center justify-center hero-canvas border-b md:border-b-0 md:border-r border-outline-variant">
+<canvas id="sphere-cv" width="300" height="300" style="width:300px;height:300px" aria-label="Sphere shaded by a movable light"></canvas>
+</div>
+<div class="p-lg space-y-md">
+<p class="font-body-md text-body-md text-on-surface-variant">Light describes form. The shading of this sphere is computed, not drawn. Each point gets the real diffuse term $I = k_a + k_d\,\max(\hat{n}\cdot\hat{l},\,0)$. Find the five zones: highlight, mid-tone, core shadow, reflected light, and cast shadow.</p>
+<label class="block font-code text-[10px] uppercase text-on-surface-variant">Light angle <span id="sph-a-out" class="text-secondary font-bold">035°</span>
+<input id="sph-a" type="range" min="0" max="360" value="35" class="w-full accent-[#aa3000]"/></label>
+<p class="font-code text-[11px] text-on-surface" id="sph-calc">n·l at center: 0.82 → I = 0.15 + 0.85(0.82) = 0.85</p>
+</div>
+</div>
+</div>
+<!-- TRY_IT terminal: value scale -->
+<div class="bento-card p-0 overflow-hidden" data-reveal>
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">TRY_IT // PAINT_A_VALUE_SCALE</h2>
+<span class="font-code text-[10px] uppercase opacity-70">Edit the code. Press RUN.</span>
+</div>
+<div class="p-sm">
+<div class="term-play" data-name="value_scale.js" data-code="tp-value"></div>
+</div>
+</div>
+<script type="text/plain" id="tp-value">
+// A painter's value scale. Try STEPS = 5. Try a different hue.
+var STEPS = 9, HUE = 32;
+var w = canvas.width / STEPS;
+for (var i = 0; i < STEPS; i++) {
+  var v = i / (STEPS - 1);
+  ctx.fillStyle = lib.hex(lib.hsv2rgb(HUE, 0.15, v));
+  ctx.fillRect(i * w, 40, w - 2, 120);
+  ctx.fillStyle = '#8b939e';
+  ctx.font = '10px monospace';
+  ctx.fillText(v.toFixed(2), i * w + 3, 175);
+}
+log('value scale: ' + STEPS + ' steps, hue ' + HUE);
+</script>
+<!-- The math -->
+<div class="bento-card p-lg space-y-md">
+<h2 class="font-headline-md text-headline-md uppercase">The math behind the wheel</h2>
+<p class="font-body-md text-body-md text-on-surface">A hue $H$ becomes RGB in two steps. First compute the chroma $C$ and the middle component $X$:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ C = V \cdot S, \qquad X = C\left(1 - \left|\,(H/60^\circ) \bmod 2 - 1\,\right|\right), \qquad m = V - C $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Then place $(C, X, 0)$ in RGB order by the $60^\circ$ sector of $H$, and add $m$ to each channel. The readouts in FIG.02 use this computation.</p>
+<p class="font-body-md text-body-md text-on-surface">The sphere uses the Lambert diffuse law from physics:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ I = k_a + k_d\,\max(\hat{n}\cdot\hat{l},\,0) $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">$\hat{n}$ is the surface normal. $\hat{l}$ points to the light. The dot product falls as the surface turns away from the light. That fall is the value gradient painters study. The same law shades the <a class="text-secondary underline" href="index.html">robot arm on our homepage</a>.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim border-t border-on-background dark:border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-stretch h-xl">
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="courses.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase">COURSES</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container p-2 h-full transition-all" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+<span class="font-label-sm text-label-sm uppercase">ART</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm uppercase">LIBRARY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+<span class="font-label-sm text-label-sm uppercase">CONTACT</span>
+</a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="assets/art-color.js"></script>
+<script src="assets/term-playground.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/reveal.js"></script>
+</body></html>

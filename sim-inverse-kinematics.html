@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulation · Inverse Kinematics | Glyph Arts &amp; Technology</title>
+<meta name="description" content="Interactive inverse-kinematics simulation: drag a target and a shaded two-link arm solves for the joint angles that reach it, with the elbow-up and elbow-down solutions."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="assets/config.js"></script>
+<link href="assets/styles.css" rel="stylesheet"/>
+<script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+    </script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin h-xl">
+<div class="flex items-center gap-sm">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+</div>
+<nav class="hidden lg:flex gap-lg">
+<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="courses.html">COURSES</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="art-design.html">ART</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="workshops.html">WORKSHOPS</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="library.html">LIBRARY</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="contact.html">CONTACT</a>
+</nav>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
+<a class="block px-margin py-sm font-code text-code uppercase hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row h-[calc(100vh-48px)] overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
+<div class="px-md mb-lg">
+<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
+<div class="h-[1px] bg-on-background w-full mt-xs"></div>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="flex flex-col">
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                        HOME
+                    </a>
+<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="courses.html">
+<span class="material-symbols-outlined" data-icon="function">function</span>
+                        PHYSICS + ENG
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+                        ART + DESIGN
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="digital-fab.html">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        DIGITAL_FAB
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
+<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
+                        TRADITIONAL_CRAFT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        LIBRARY
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        ABOUT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+                        CONTACT
+                    </a>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<div class="border border-on-background p-sm bg-surface-container">
+<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto technical-grid p-margin">
+<div class="max-w-4xl mx-auto space-y-gutter">
+<!-- Breadcrumb + header -->
+<div class="bento-card p-lg">
+<div class="flex items-center gap-xs font-code text-[10px] uppercase text-on-surface-variant mb-sm">
+<a class="hover:text-secondary" href="courses.html">/COURSES</a><span>/</span><a class="hover:text-secondary" href="machine-design.html">MACHINE_DESIGN</a><span>/</span><span class="text-on-surface">SIM_IK</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">Inverse Kinematics: Interactive</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Forward kinematics finds the tool position from known joint angles. <span class="text-on-surface">Inverse</span> kinematics finds the joint angles from a known tool position. Drag the target. The two-link arm calculates the solution live.</p>
+</div>
+<!-- Simulation stage -->
+<div class="bento-card relative aspect-video overflow-hidden hero-canvas group">
+<canvas id="sim-gl" class="absolute inset-0 w-full h-full" style="cursor:crosshair"></canvas>
+<!-- HUD overlay -->
+<div class="absolute top-0 left-0 m-md border border-on-background bg-surface/85 px-md py-sm font-code text-code pointer-events-none">
+<div class="uppercase font-bold text-[11px] mb-xs">2-LINK IK SOLVER</div>
+<div class="grid grid-cols-2 gap-x-md gap-y-[2px] text-[11px]">
+<span class="text-on-surface-variant">θ1</span><span class="text-secondary font-bold" id="ik-t1">+000°</span>
+<span class="text-on-surface-variant">θ2</span><span class="text-secondary font-bold" id="ik-t2">+000°</span>
+<span class="text-on-surface-variant">x</span><span class="text-on-surface" id="ik-tx">+0.00</span>
+<span class="text-on-surface-variant">y</span><span class="text-on-surface" id="ik-ty">+0.00</span>
+<span class="text-on-surface-variant">reach</span><span class="text-secondary font-bold" id="ik-reach">REACHABLE</span>
+<span class="text-on-surface-variant">elbow</span><span class="text-on-surface" id="ik-elbow">DOWN</span>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 m-md font-code text-[10px] uppercase text-on-surface-variant pointer-events-none bg-surface/70 px-sm py-xs">Drag anywhere to set the target</div>
+</div>
+<!-- Controls -->
+<div class="bento-card p-md flex flex-wrap items-center gap-sm">
+<button id="ik-toggle" class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md uppercase border border-primary hover:bg-surface-bright hover:text-primary transition-colors active:translate-y-px">Flip elbow (up / down)</button>
+<button id="ik-reset" class="border border-on-background font-label-md text-label-md py-sm px-md uppercase hover:bg-on-background hover:text-on-primary transition-colors">Reset target</button>
+<span class="font-code text-[10px] uppercase text-on-surface-variant ml-auto">L1 = 0.9 · L2 = 0.7 · idle demo runs when you're not dragging</span>
+</div>
+<!-- The math -->
+<div class="bento-card p-lg space-y-md">
+<h2 class="font-headline-md text-headline-md uppercase">How it solves</h2>
+<p class="font-body-md text-body-md text-on-surface">For a target $(x, y)$ with link lengths $L_1, L_2$, let $r = \sqrt{x^2 + y^2}$. The law of cosines gives the elbow angle:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ \cos\theta_2 = \frac{x^2 + y^2 - L_1^2 - L_2^2}{2\,L_1 L_2} $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">The sign $\pm$ in $\theta_2 = \pm\arccos(\dots)$ gives the two solutions: <span class="text-on-surface">elbow-down</span> and <span class="text-on-surface">elbow-up</span>. The flip-elbow button changes between them. The shoulder angle is then:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ \theta_1 = \operatorname{atan2}(y, x) - \operatorname{atan2}\!\big(L_2 \sin\theta_2,\; L_1 + L_2\cos\theta_2\big) $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">When $r > L_1 + L_2$, the arm cannot get to the point. The arm extends straight to the target. The readout shows <span class="text-error font-medium">LIMIT</span>, and a dashed line shows the gap. The <a class="text-secondary underline" href="machine-design-notes.html">course notes</a> contain the full derivation.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim border-t border-on-background dark:border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-stretch h-xl">
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container p-2 h-full transition-all" href="courses.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase">COURSES</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+<span class="font-label-sm text-label-sm uppercase">ART</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm uppercase">LIBRARY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+<span class="font-label-sm text-label-sm uppercase">CONTACT</span>
+</a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="assets/sim-ik.js" type="module"></script>
+<script src="assets/nav.js"></script>
+</body></html>

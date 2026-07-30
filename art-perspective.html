@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Study · Perspective Geometry | Glyph Arts &amp; Technology</title>
+<meta name="description" content="Interactive perspective study: a block scene projected with real matrix math. Drag the camera. The vanishing points, the horizon, and the rotation matrix update live. One-, two-, and three-point perspective."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="assets/config.js"></script>
+<link href="assets/styles.css" rel="stylesheet"/>
+<script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+    </script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin h-xl">
+<div class="flex items-center gap-sm">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+</div>
+<nav class="hidden lg:flex gap-lg">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="courses.html">COURSES</a>
+<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="art-design.html">ART</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="workshops.html">WORKSHOPS</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="library.html">LIBRARY</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="contact.html">CONTACT</a>
+</nav>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
+<a class="block px-margin py-sm font-code text-code uppercase hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row h-[calc(100vh-48px)] overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
+<div class="px-md mb-lg">
+<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
+<div class="h-[1px] bg-on-background w-full mt-xs"></div>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="flex flex-col">
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                        HOME
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="courses.html">
+<span class="material-symbols-outlined" data-icon="function">function</span>
+                        PHYSICS + ENG
+                    </a>
+<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+                        ART + DESIGN
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="digital-fab.html">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        DIGITAL_FAB
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
+<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
+                        TRADITIONAL_CRAFT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        LIBRARY
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        ABOUT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+                        CONTACT
+                    </a>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<div class="border border-on-background p-sm bg-surface-container">
+<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto technical-grid p-margin">
+<div class="max-w-4xl mx-auto space-y-gutter">
+<!-- Breadcrumb + header -->
+<div class="bento-card p-lg">
+<div class="flex items-center gap-xs font-code text-[10px] uppercase text-on-surface-variant mb-sm">
+<a class="hover:text-secondary" href="art-design.html">/ART</a><span>/</span><span class="text-on-surface">PERSPECTIVE</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">Perspective: The Geometry of Seeing</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Artists use vanishing points. The camera model explains them with a rotation matrix and one division. Drag the view. The matrix and the vanishing points update live.</p>
+</div>
+<!-- Simulation stage -->
+<div class="bento-card relative aspect-video overflow-hidden hero-canvas group">
+<canvas id="persp-cv" class="absolute inset-0 w-full h-full" style="cursor:grab" aria-label="Block scene in live perspective projection"></canvas>
+<!-- HUD overlay -->
+<div class="absolute top-0 left-0 m-md border border-on-background bg-surface/85 px-md py-sm font-code pointer-events-none">
+<div class="uppercase font-bold text-[11px] mb-xs">CAMERA // <span id="pp-mode" class="text-secondary">2-POINT</span></div>
+<div class="grid grid-cols-[auto_1fr] gap-x-md gap-y-[2px] text-[11px]">
+<span class="text-on-surface-variant">YAW θ</span><span class="text-secondary font-bold" id="pp-yaw">+032°</span>
+<span class="text-on-surface-variant">PITCH φ</span><span class="text-secondary font-bold" id="pp-pitch">+000°</span>
+<span class="text-on-surface-variant">FOCAL f</span><span class="text-on-surface" id="pp-f">0640</span>
+</div>
+<div class="mt-xs pt-xs border-t border-outline-variant text-[10px] leading-[1.5]">
+<div class="text-on-surface-variant">R = R<sub>x</sub>(φ)·R<sub>y</sub>(θ)</div>
+<div id="pp-r1" class="text-on-surface">[ +0.85  +0.00  +0.53 ]</div>
+<div id="pp-r2" class="text-on-surface">[ +0.00  +1.00  +0.00 ]</div>
+<div id="pp-r3" class="text-on-surface">[ -0.53  +0.00  +0.85 ]</div>
+</div>
+<div class="mt-xs pt-xs border-t border-outline-variant grid grid-cols-[auto_1fr] gap-x-md gap-y-[2px] text-[10px]">
+<span class="text-on-surface-variant">VP_X</span><span class="text-on-surface" id="pp-vpx">(+1620, 245)</span>
+<span class="text-on-surface-variant">VP_Y</span><span class="text-on-surface" id="pp-vpy">AT INFINITY</span>
+<span class="text-on-surface-variant">VP_Z</span><span class="text-on-surface" id="pp-vpz">(-410, 245)</span>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 m-md font-code text-[10px] uppercase text-on-surface-variant pointer-events-none bg-surface/70 px-sm py-xs">Drag to turn the camera</div>
+</div>
+<!-- Controls -->
+<div class="bento-card p-md flex flex-wrap items-center gap-sm">
+<button data-mode="1" class="pp-btn border border-on-background font-label-md text-label-md py-sm px-md uppercase hover:bg-on-background hover:text-on-primary transition-colors">1-Point</button>
+<button data-mode="2" class="pp-btn bg-primary text-on-primary font-label-md text-label-md py-sm px-md uppercase border border-primary">2-Point</button>
+<button data-mode="3" class="pp-btn border border-on-background font-label-md text-label-md py-sm px-md uppercase hover:bg-on-background hover:text-on-primary transition-colors">3-Point</button>
+<label class="flex items-center gap-sm font-code text-[10px] uppercase text-on-surface-variant ml-md">
+                    Focal
+                    <input id="pp-focal" type="range" min="300" max="1400" value="640" class="w-36 accent-[#aa3000]"/>
+</label>
+<span class="font-code text-[10px] uppercase text-on-surface-variant ml-auto">Parallel edges meet at one vanishing point</span>
+</div>
+<!-- The math -->
+<div class="bento-card p-lg space-y-md">
+<h2 class="font-headline-md text-headline-md uppercase">The matrix behind the picture</h2>
+<p class="font-body-md text-body-md text-on-surface">The camera turns the world with a rotation matrix, then divides by depth. A world point $\mathbf{p}$ becomes a camera point $\mathbf{p}_c$, then an image point $(u, v)$:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ \mathbf{p}_c = R_x(\varphi)\,R_y(\theta)\,(\mathbf{p} - \mathbf{c}), \qquad u = f\,\frac{x_c}{z_c}, \qquad v = f\,\frac{y_c}{z_c} $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">The division by $z_c$ is the whole trick. Far objects have a large $z_c$, so they project small. That single division makes railroad tracks converge.</p>
+<p class="font-body-md text-body-md text-on-surface">A vanishing point is the image of a <span class="text-on-surface font-medium">direction</span>. Move along a direction $\mathbf{d}$ without limit. The projected point goes to:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ u_{\text{vp}} = f\,\frac{(R\,\mathbf{d})_x}{(R\,\mathbf{d})_z}, \qquad v_{\text{vp}} = f\,\frac{(R\,\mathbf{d})_y}{(R\,\mathbf{d})_z} $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">The position of the line drops out. Only the direction stays. As a result, all edges with the same direction meet at the same vanishing point. When $(R\,\mathbf{d})_z = 0$, the direction is parallel to the image plane. Its vanishing point is at infinity, and its edges draw as parallel lines. The <a class="text-secondary underline" href="machine-design-notes.html?doc=machine-design-ch1">robot-arm notes</a> use these same rotation matrices.</p>
+</div>
+<!-- TRY_IT terminal: one-point projection -->
+<div class="bento-card p-0 overflow-hidden" data-reveal>
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">TRY_IT // PROJECT_A_BOX</h2>
+<span class="font-code text-[10px] uppercase opacity-70">Edit the code. Press RUN.</span>
+</div>
+<div class="p-sm">
+<div class="term-play" data-name="vanish.js" data-code="tp-vanish"></div>
+</div>
+</div>
+<script type="text/plain" id="tp-vanish">
+// One-point perspective by hand: u = f*x/z, v = f*y/z.
+// Change Z0 and Z1 (the depths) or f (the focal length).
+var f = 160, cx = canvas.width / 2, cy = canvas.height / 2;
+function P(x, y, z) { return [cx + f * x / z, cy - f * y / z]; }
+function edge(a, b) {
+  ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+}
+var Z0 = 2, Z1 = 5, s = 0.8;
+var Q = [[-s,-s],[s,-s],[s,s],[-s,s]];
+ctx.strokeStyle = '#e6e1d7';
+for (var i = 0; i < 4; i++) {
+  var a = Q[i], b = Q[(i + 1) % 4];
+  edge(P(a[0], a[1], Z0), P(b[0], b[1], Z0));   // front face
+  edge(P(a[0], a[1], Z1), P(b[0], b[1], Z1));   // back face
+  edge(P(a[0], a[1], Z0), P(a[0], a[1], Z1));   // depth edge
+}
+// All depth edges point at one vanishing point: the center.
+ctx.strokeStyle = '#d43f00';
+ctx.strokeRect(cx - 4, cy - 4, 8, 8);
+log('VP at the canvas center: (' + cx + ', ' + cy + ')');
+</script>
+<!-- Art interpretation -->
+<div class="bento-card p-lg">
+<h2 class="font-headline-md text-headline-md uppercase mb-md">What the artist counts</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="border border-on-background p-md">
+<span class="font-code text-[10px] uppercase text-secondary">1-Point</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Look straight down the street. Two axes stay parallel to the canvas. Only the depth axis converges. One vanishing point sits on the horizon.</p>
+</div>
+<div class="border border-on-background p-md">
+<span class="font-code text-[10px] uppercase text-secondary">2-Point</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Turn to face a corner. Both horizontal axes converge. Two vanishing points sit on the horizon. Vertical edges stay vertical.</p>
+</div>
+<div class="border border-on-background p-md">
+<span class="font-code text-[10px] uppercase text-secondary">3-Point</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Tilt the camera up or down. The vertical axis also converges. The third vanishing point leaves the horizon. Towers taper toward the sky.</p>
+</div>
+</div>
+
+<!-- Perspective in CAD + motion studies -->
+<div class="bento-card overflow-hidden" data-reveal>
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">FIG // DRAFTING_VS_SEEING</h2>
+<span class="font-code text-[10px] uppercase opacity-70">Move the slider: camera walks away, lens zooms in</span>
+</div>
+<div class="relative h-72 hero-canvas">
+<canvas id="ortho-cv" class="absolute inset-0 w-full h-full" aria-label="A machine frame that morphs between perspective and orthographic projection"></canvas>
+</div>
+<div class="p-md flex flex-wrap items-center gap-sm border-t border-outline-variant">
+<button data-proj="persp" class="ortho-btn bg-primary text-on-primary font-label-md text-label-md py-sm px-md uppercase border border-primary">Camera view</button>
+<button data-proj="ortho" class="ortho-btn border border-on-background font-label-md text-label-md py-sm px-md uppercase hover:bg-on-background hover:text-on-primary transition-colors">CAD view</button>
+<label class="flex items-center gap-sm font-code text-[10px] uppercase text-on-surface-variant ml-md">
+                    Dolly
+                    <input id="ortho-slider" type="range" min="0" max="100" value="0" class="w-40 accent-[#aa3000]"/>
+</label>
+<span class="font-code text-[10px] uppercase text-on-surface-variant ml-auto">The orange edges are parallel in the part</span>
+</div>
+</div>
+<!-- Why CAD is orthographic -->
+<div class="bento-card p-lg space-y-md" data-reveal>
+<h2 class="font-headline-md text-headline-md uppercase">Perspective in CAD and motion studies</h2>
+<p class="font-body-md text-body-md text-on-surface">A CAD drawing must carry true dimensions. The perspective divide changes a length with its depth, so drafting removes the divide. Move the camera far away, and zoom in so the part keeps its size. The ratio $f/z_c$ then goes to one constant $s$ for every point:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ u = f\,\frac{x_c}{z_c} \;\longrightarrow\; u = s\,x_c \qquad (z_c \to \infty) $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">This limit is <span class="text-on-surface font-medium">orthographic projection</span>. Parallel edges stay parallel. There are no vanishing points. The front, top, and side views on a drawing are parallel projections along the three axes. The isometric view is a parallel projection along the cube diagonal, with the part turned $45^\circ$ and tipped $35.26^\circ$, the pose in the figure above.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Motion studies go the other way. A machine-vision camera obeys the full perspective model on this page. A robot finds the pose of a part when it inverts these equations, with the same rotation matrices as our <a class="text-secondary underline" href="machine-design.html">Machine Design</a> course and the <a class="text-secondary underline" href="sim-inverse-kinematics.html">inverse-kinematics simulation</a>. The artist, the drafter, and the robot all use one geometry. They keep or drop the divide by $z$.</p>
+</div>
+<!-- TRY_IT terminal: ortho vs perspective -->
+<div class="bento-card p-0 overflow-hidden" data-reveal>
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">TRY_IT // DRAW_BOTH_PROJECTIONS</h2>
+<span class="font-code text-[10px] uppercase opacity-70">Edit the code. Press RUN.</span>
+</div>
+<div class="p-sm">
+<div class="term-play" data-name="ortho_vs_persp.js" data-code="tp-ortho"></div>
+</div>
+</div>
+<script type="text/plain" id="tp-ortho">
+// The same box, two projections.
+// Left: orthographic, u = s*x. CAD uses this. No divide.
+// Right: perspective, u = f*x/(z+D). Cameras use this.
+// Make D small (try 1.6) to push the camera close.
+var s = 46, f = 110, D = 3;
+var yaw = Math.PI / 4, pit = 0.6155;
+var P = [];
+for (var i = 0; i < 8; i++) {
+  var x = (i & 1 ? 1 : -1) * 0.8, y = (i & 2 ? 1 : -1) * 0.6, z = (i & 4 ? 1 : -1) * 0.8;
+  var x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
+  var z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+  var y2 = y * Math.cos(pit) - z1 * Math.sin(pit);
+  var z2 = y * Math.sin(pit) + z1 * Math.cos(pit);
+  P.push([x1, y2, z2]);
+}
+var E = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+ctx.strokeStyle = '#e6e1d7';
+E.forEach(function (e) {
+  var a = P[e[0]], b = P[e[1]];
+  ctx.beginPath();                       // left: CAD
+  ctx.moveTo(66 + s * a[0], 105 - s * a[1]);
+  ctx.lineTo(66 + s * b[0], 105 - s * b[1]);
+  ctx.stroke();
+  ctx.beginPath();                       // right: camera
+  ctx.moveTo(194 + f * a[0] / (a[2] + D), 105 - f * a[1] / (a[2] + D));
+  ctx.lineTo(194 + f * b[0] / (b[2] + D), 105 - f * b[1] / (b[2] + D));
+  ctx.stroke();
+});
+ctx.fillStyle = '#8b939e';
+ctx.font = '10px monospace';
+ctx.fillText('CAD (ortho)', 30, 200);
+ctx.fillText('camera (persp)', 155, 200);
+log('left: u = s*x. right: u = f*x/(z+' + D + ').');
+</script>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim border-t border-on-background dark:border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-stretch h-xl">
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="courses.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase">COURSES</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container p-2 h-full transition-all" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+<span class="font-label-sm text-label-sm uppercase">ART</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm uppercase">LIBRARY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+<span class="font-label-sm text-label-sm uppercase">CONTACT</span>
+</a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="assets/art-perspective.js"></script>
+<script src="assets/term-playground.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/reveal.js"></script>
+</body></html>

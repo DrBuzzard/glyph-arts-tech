@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulation · 6-DOF Arm Exploded View | Glyph Arts &amp; Technology</title>
+<meta name="description" content="Interactive exploded view of the six-axis robot arm. Click each part to read its function. Open the assembly with the explode slider. Real joints, real links, real mobility count."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="assets/config.js"></script>
+<link href="assets/styles.css" rel="stylesheet"/>
+<script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+    </script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin h-xl">
+<div class="flex items-center gap-sm">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+</div>
+<nav class="hidden lg:flex gap-lg">
+<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="courses.html">COURSES</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="art-design.html">ART</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="workshops.html">WORKSHOPS</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="library.html">LIBRARY</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="contact.html">CONTACT</a>
+</nav>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
+<a class="block px-margin py-sm font-code text-code uppercase hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row h-[calc(100vh-48px)] overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
+<div class="px-md mb-lg">
+<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
+<div class="h-[1px] bg-on-background w-full mt-xs"></div>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="flex flex-col">
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                        HOME
+                    </a>
+<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="courses.html">
+<span class="material-symbols-outlined" data-icon="function">function</span>
+                        PHYSICS + ENG
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+                        ART + DESIGN
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="digital-fab.html">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        DIGITAL_FAB
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
+<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
+                        TRADITIONAL_CRAFT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        LIBRARY
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        ABOUT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+                        CONTACT
+                    </a>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<div class="border border-on-background p-sm bg-surface-container">
+<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto technical-grid p-margin">
+<div class="max-w-4xl mx-auto space-y-gutter">
+<!-- Breadcrumb + header -->
+<div class="bento-card p-lg">
+<div class="flex items-center gap-xs font-code text-[10px] uppercase text-on-surface-variant mb-sm">
+<a class="hover:text-secondary" href="courses.html">/COURSES</a><span>/</span><a class="hover:text-secondary" href="machine-design.html">MACHINE_DESIGN</a><span>/</span><span class="text-on-surface">SIM_EXPLODED</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">6-DOF Arm: Exploded View</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">This is the arm from our homepage, shown as an assembly of parts. Click a part to read its function. Move the slider to open the stack. Drag the view to turn it.</p>
+</div>
+<!-- Simulation stage -->
+<div class="bento-card relative aspect-video overflow-hidden hero-canvas group">
+<canvas id="sim-gl" class="absolute inset-0 w-full h-full" style="cursor:grab"></canvas>
+<!-- HUD overlay -->
+<div class="absolute top-0 left-0 m-md border border-on-background bg-surface/85 px-md py-sm font-code text-code pointer-events-none">
+<div class="uppercase font-bold text-[11px] mb-xs">ASSEMBLY // 6-DOF ARM</div>
+<div class="grid grid-cols-[auto_1fr] gap-x-md gap-y-[2px] text-[11px]">
+<span class="text-on-surface-variant">PART</span><span class="text-secondary font-bold" id="ex-no">--</span>
+<span class="text-on-surface-variant">NAME</span><span class="text-on-surface font-bold" id="ex-name">CLICK A PART</span>
+<span class="text-on-surface-variant">TYPE</span><span class="text-on-surface" id="ex-type">--</span>
+<span class="text-on-surface-variant">JOINT</span><span class="text-on-surface" id="ex-joint">--</span>
+<span class="text-on-surface-variant">DOF</span><span class="text-secondary font-bold" id="ex-dof">--</span>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 m-md font-code text-[10px] uppercase text-on-surface-variant pointer-events-none bg-surface/70 px-sm py-xs">Click a part · drag to turn the view</div>
+</div>
+<!-- Controls -->
+<div class="bento-card p-md flex flex-wrap items-center gap-sm">
+<button id="ex-toggle" class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md uppercase border border-primary hover:bg-surface-bright hover:text-primary transition-colors active:translate-y-px">Explode / assemble</button>
+<label class="flex items-center gap-sm font-code text-[10px] uppercase text-on-surface-variant">
+                    Explode
+                    <input id="ex-slider" type="range" min="0" max="100" value="0" class="w-40 accent-[#aa3000]"/>
+</label>
+<span class="font-code text-[10px] uppercase text-on-surface-variant ml-auto">7 parts · 6 DOF · reach 0.85 m</span>
+</div>
+<!-- Parts list + detail -->
+<div class="bento-card overflow-hidden">
+<div class="bg-on-background text-on-primary px-md py-sm">
+<h2 class="font-code text-code uppercase tracking-widest">PARTS_LIST // CLICK A ROW</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div id="ex-list" class="border-b md:border-b-0 md:border-r border-outline-variant"></div>
+<div class="p-lg">
+<h3 class="font-headline-md text-headline-md uppercase mb-xs" id="exd-title">Select a part</h3>
+<p class="font-code text-[10px] uppercase text-secondary mb-md" id="exd-meta">Click a part in the view, or click a row in this list.</p>
+<p class="font-body-md text-body-md text-on-surface-variant" id="exd-body">Each part of the arm is one of two things. A link is a rigid body. A joint permits motion between two links. The exploded view separates the parts, so you can see each one.</p>
+</div>
+</div>
+</div>
+<!-- The math -->
+<div class="bento-card p-lg space-y-md">
+<h2 class="font-headline-md text-headline-md uppercase">Count the mobility</h2>
+<p class="font-body-md text-body-md text-on-surface">The arm has 7 links. This count includes the ground. It has 6 revolute joints. Each revolute joint permits 1 freedom, so it removes 5. Apply the spatial Kutzbach equation from the notes:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ M = 6(L - 1) - \sum_{i=1}^{5} (6 - f_i)\,J_i = 6(7 - 1) - 5(6) = 6 $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">The result is 6 degrees of freedom: one for each joint. Six freedoms put the tool at each position and each orientation in the workspace. The <a class="text-secondary underline" href="machine-design-notes.html?doc=machine-design-ch1">course notes, Chapter 1</a>, give the full derivation.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim border-t border-on-background dark:border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-stretch h-xl">
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container p-2 h-full transition-all" href="courses.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase">COURSES</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+<span class="font-label-sm text-label-sm uppercase">ART</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm uppercase">LIBRARY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+<span class="font-label-sm text-label-sm uppercase">CONTACT</span>
+</a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="assets/sim-exploded.js" type="module"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/reveal.js"></script>
+</body></html>

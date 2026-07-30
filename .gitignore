@@ -1,0 +1,12 @@
+# Source scans / reference material — never deploy (copyright + size).
+# Drop textbook scans and raw reference PDFs in scans/.
+scans/
+*.scan.pdf
+
+# macOS / editor cruft
+.DS_Store
+*.swp
+*~
+
+# Note: hosted ebooks/handouts you DO want published go in assets/library/,
+# which is intentionally NOT ignored.

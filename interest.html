@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interest List · Glyph Arts &amp; Technology</title>
+<meta name="description" content="Our classes and workshops are in preparation. Join the interest list: tell us the course you want and your town, and we will notify you when enrollment opens."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="assets/config.js"></script>
+<link href="assets/styles.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin h-xl">
+<div class="flex items-center gap-sm">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+</div>
+<nav class="hidden lg:flex gap-lg">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="courses.html">COURSES</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="art-design.html">ART</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="workshops.html">WORKSHOPS</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="library.html">LIBRARY</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
+<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="contact.html">CONTACT</a>
+</nav>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
+<a class="block px-margin py-sm font-code text-code uppercase hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row h-[calc(100vh-48px)] overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
+<div class="px-md mb-lg">
+<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
+<div class="h-[1px] bg-on-background w-full mt-xs"></div>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="flex flex-col">
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                        HOME
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="courses.html">
+<span class="material-symbols-outlined" data-icon="function">function</span>
+                        PHYSICS + ENG
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+                        ART + DESIGN
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="digital-fab.html">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        DIGITAL_FAB
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
+<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
+                        TRADITIONAL_CRAFT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        LIBRARY
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        ABOUT
+                    </a>
+<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+                        CONTACT
+                    </a>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<div class="border border-on-background p-sm bg-surface-container">
+<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto technical-grid p-margin">
+<div class="max-w-4xl mx-auto space-y-gutter">
+<!-- Page header -->
+<div class="bento-card p-lg">
+<span class="bg-primary text-on-primary px-xs py-[2px] font-code text-[10px] uppercase mb-sm inline-block">DIR: /INTEREST</span>
+<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">Join the Interest List</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Our classes and workshops are in preparation. They are not open for enrollment yet. We are collecting interest now. Your note tells us which programs to launch first, and where to hold them.</p>
+</div>
+<!-- Status card -->
+<div class="bento-card overflow-hidden">
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">STATUS // COLLECTING_INTEREST</h2>
+<span class="font-code text-xs text-secondary-fixed flex items-center gap-xs"><span class="w-2 h-2 bg-secondary-fixed animate-pulse"></span>LIST_OPEN</span>
+</div>
+<div class="p-lg text-center">
+<span class="material-symbols-outlined text-secondary mb-sm" data-icon="forward_to_inbox" style="font-size:40px">forward_to_inbox</span>
+<p class="font-code text-[10px] uppercase text-on-surface-variant mb-xs">Send your interest note to</p>
+<!-- Filled by the script at the bottom of this page. Set INTEREST_EMAIL there. -->
+<p id="interest-email-slot" class="font-headline-md text-headline-md uppercase break-all">
+<span class="border border-dashed border-on-background px-md py-xs inline-block font-code text-code text-on-surface-variant">INTEREST_EMAIL // POSTED_SOON</span>
+</p>
+<div id="interest-cta" class="mt-md flex flex-col sm:flex-row gap-sm justify-center"></div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-md max-w-xl mx-auto">The interest address will be posted here shortly. Until then, you can send the same note to our general address on the <a class="text-secondary underline" href="contact.html">contact page</a>.</p>
+</div>
+</div>
+<!-- What to include -->
+<div class="bento-card p-lg">
+<h2 class="font-headline-md text-headline-md uppercase mb-md">Put these three things in your note</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="border border-on-background p-md">
+<span class="font-code text-[10px] uppercase text-secondary font-bold">01</span>
+<p class="font-label-md text-label-md font-bold uppercase mt-xs mb-xs">The program</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Name the course or workshop you want. Browse the catalog first if you are not sure.</p>
+</div>
+<div class="border border-on-background p-md">
+<span class="font-code text-[10px] uppercase text-secondary font-bold">02</span>
+<p class="font-label-md text-label-md font-bold uppercase mt-xs mb-xs">Your town</p>
+<p class="font-body-md text-body-md text-on-surface-variant">We schedule sessions where the interest is. Your town helps us pick the location.</p>
+</div>
+<div class="border border-on-background p-md">
+<span class="font-code text-[10px] uppercase text-secondary font-bold">03</span>
+<p class="font-label-md text-label-md font-bold uppercase mt-xs mb-xs">Seats</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Tell us how many seats you want, so we can plan the session size.</p>
+</div>
+</div>
+<div class="mt-md flex flex-col sm:flex-row gap-sm">
+<a class="bg-secondary text-on-secondary font-label-md text-label-md py-sm px-lg uppercase border border-on-background hover:invert transition-colors" href="courses.html">BROWSE_COURSES</a>
+<a class="border border-on-background font-label-md text-label-md py-sm px-lg uppercase hover:bg-on-background hover:text-on-primary transition-colors" href="workshops.html">BROWSE_WORKSHOPS</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim border-t border-on-background dark:border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-stretch h-xl">
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="courses.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase">COURSES</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="workshops.html">
+<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
+<span class="font-label-sm text-label-sm uppercase">SHOP</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="workshops.html#calendar">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-sm text-label-sm uppercase">CALENDAR</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container p-2 h-full transition-all" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+<span class="font-label-sm text-label-sm uppercase">CONTACT</span>
+</a>
+</nav>
+<script>
+// INTEREST INBOX. Change this one line to change the address everywhere on
+// this page (mailto links + display). Set to null to show the
+// POSTED_SOON placeholder again.
+var INTEREST_EMAIL = 'jonmmiller99@gmail.com';
+(function () {
+    if (!INTEREST_EMAIL) return;
+    var slot = document.getElementById('interest-email-slot');
+    var cta = document.getElementById('interest-cta');
+    slot.innerHTML = '<a class="hover:text-secondary transition-colors" href="mailto:' + INTEREST_EMAIL + '">' + INTEREST_EMAIL + '</a>';
+    var body = encodeURIComponent('Program of interest:\nYour town:\nSeats wanted:\n');
+    cta.innerHTML = '<a class="bg-secondary text-on-secondary font-label-md text-label-md py-sm px-lg uppercase border border-on-background hover:invert transition-colors" href="mailto:' + INTEREST_EMAIL + '?subject=' + encodeURIComponent('Class interest') + '&body=' + body + '">START_AN_INTEREST_EMAIL</a>';
+    var note = document.querySelector('#interest-cta ~ p');
+    if (note) note.remove();      // drop the "posted soon" line
+})();
+</script>
+<script src="assets/nav.js"></script>
+<script src="assets/reveal.js"></script>
+</body></html>

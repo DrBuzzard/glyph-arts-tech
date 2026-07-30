@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulation · Lathe Thread Cutting | Glyph Arts &amp; Technology</title>
+<meta name="description" content="Animated lathe cutting a thread: change gears at the true ratio, a crawling lead screw, and a carriage that cuts the true pitch. Explode the machine into numbered parts. From the Machine Design notes, Chapter 4."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="assets/config.js"></script>
+<link href="assets/styles.css" rel="stylesheet"/>
+<script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+    </script>
+<script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin h-xl">
+<div class="flex items-center gap-sm">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+</div>
+<nav class="hidden lg:flex gap-lg">
+<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="courses.html">COURSES</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="art-design.html">ART</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="workshops.html">WORKSHOPS</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="library.html">LIBRARY</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="contact.html">CONTACT</a>
+</nav>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
+<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
+<a class="block px-margin py-sm font-code text-code uppercase hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row h-[calc(100vh-48px)] overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
+<div class="px-md mb-lg">
+<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
+<div class="h-[1px] bg-on-background w-full mt-xs"></div>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<div class="flex flex-col">
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                        HOME
+                    </a>
+<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="courses.html">
+<span class="material-symbols-outlined" data-icon="function">function</span>
+                        PHYSICS + ENG
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+                        ART + DESIGN
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="digital-fab.html">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        DIGITAL_FAB
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
+<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
+                        TRADITIONAL_CRAFT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        LIBRARY
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        ABOUT
+                    </a>
+<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+                        CONTACT
+                    </a>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<div class="border border-on-background p-sm bg-surface-container">
+<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
+<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto technical-grid p-margin">
+<div class="max-w-4xl mx-auto space-y-gutter">
+<!-- Breadcrumb + header -->
+<div class="bento-card p-lg">
+<div class="flex items-center gap-xs font-code text-[10px] uppercase text-on-surface-variant mb-sm">
+<a class="hover:text-secondary" href="courses.html">/COURSES</a><span>/</span><a class="hover:text-secondary" href="machine-design.html">MACHINE_DESIGN</a><span>/</span><span class="text-on-surface">SIM_LATHE</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">Lathe: Cutting a Thread with Gears</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">The machine from <a class="text-secondary underline" href="machine-design-notes.html?doc=machine-design-ch4">Chapter 4.1</a> and How to Run a Lathe, running live. Pick a thread. The change gears swap, the lead screw turns at the true ratio, and the tool cuts the true pitch.</p>
+</div>
+<!-- Simulation stage -->
+<div class="bento-card relative aspect-video overflow-hidden hero-canvas group">
+<canvas id="lathe-cv" class="absolute inset-0 w-full h-full" aria-label="Animated lathe cutting a thread: headstock, change gears, lead screw, carriage, and workpiece"></canvas>
+<div class="absolute top-0 right-0 m-md border border-on-background bg-surface/85 px-md py-sm font-code pointer-events-none">
+<div class="uppercase font-bold text-[11px] mb-xs">LATHE // SCREW_CUTTING</div>
+<div class="grid grid-cols-[auto_1fr] gap-x-md gap-y-[2px] text-[11px]">
+<span class="text-on-surface-variant">SPINDLE</span><span class="text-on-surface"><span id="la-rpm">180</span> RPM</span>
+<span class="text-on-surface-variant">THREAD</span><span class="text-secondary font-bold" id="la-tpi">12 TPI</span>
+<span class="text-on-surface-variant">GEARS</span><span class="text-secondary font-bold" id="la-ratio">32T / 48T = 8/12</span>
+<span class="text-on-surface-variant">FEED</span><span class="text-on-surface" id="la-feed">0.0833 in/rev</span>
+<span class="text-on-surface-variant">PASS</span><span class="text-on-surface" id="la-pass">1</span>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 m-md font-code text-[10px] uppercase text-on-surface-variant pointer-events-none bg-surface/70 px-sm py-xs">Lead screw 8 TPI, like the South Bend</div>
+</div>
+<!-- Controls -->
+<div class="bento-card p-md flex flex-wrap items-center gap-sm">
+<span class="font-code text-[10px] uppercase text-on-surface-variant">Cut:</span>
+<button data-tpi="8" class="la-tpi-btn border border-on-background font-label-md text-label-md py-sm px-md uppercase hover:bg-on-background hover:text-on-primary transition-colors">8 TPI</button>
+<button data-tpi="12" class="la-tpi-btn bg-primary text-on-primary font-label-md text-label-md py-sm px-md uppercase border border-primary">12 TPI</button>
+<button data-tpi="16" class="la-tpi-btn border border-on-background font-label-md text-label-md py-sm px-md uppercase hover:bg-on-background hover:text-on-primary transition-colors">16 TPI</button>
+<button data-tpi="24" class="la-tpi-btn border border-on-background font-label-md text-label-md py-sm px-md uppercase hover:bg-on-background hover:text-on-primary transition-colors">24 TPI</button>
+<label class="flex items-center gap-sm font-code text-[10px] uppercase text-on-surface-variant ml-md">
+                    Speed <span class="text-secondary font-bold"><span id="la-rpm-out">180</span> RPM</span>
+<input id="la-rpm-s" type="range" min="60" max="400" value="180" class="w-28 accent-[#aa3000]"/></label>
+<button id="la-ex-btn" class="border border-on-background font-label-md text-label-md py-sm px-md uppercase hover:bg-on-background hover:text-on-primary transition-colors">Explode</button>
+<label class="flex items-center gap-sm font-code text-[10px] uppercase text-on-surface-variant">
+<input id="la-ex-s" type="range" min="0" max="100" value="0" class="w-28 accent-[#aa3000]"/></label>
+</div>
+<!-- The math -->
+<div class="bento-card p-lg space-y-md">
+<h2 class="font-headline-md text-headline-md uppercase">The one equation that cuts every thread</h2>
+<p class="font-body-md text-body-md text-on-surface">The carriage must advance $1/N_c$ inch per spindle revolution. The lead screw advances it $1/N_s$ inch per lead-screw revolution. The gears must supply the ratio:</p>
+<p class="font-body-md text-body-md text-on-surface">$$ \frac{\omega_{\text{screw}}}{\omega_{\text{spindle}}} = \frac{N_s}{N_c} = \frac{\text{driver teeth}}{\text{driven teeth}} $$</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Watch the accent spokes on the two gears. At 8 TPI they turn together. At 24 TPI the driven gear turns at one third speed, and the thread ticks land three times closer. This is the change-gear chart on the old headstock, derived. <a class="text-secondary underline" href="machine-design-notes.html?doc=machine-design-ch4">Chapter 4.1</a> gives the proof; <a class="text-secondary underline" href="https://archive.org/details/how_to_run_a_lathe_1934" target="_blank" rel="noopener">How to Run a Lathe</a> (1934) gives the practice.</p>
+</div>
+<!-- TRY_IT terminal -->
+<div class="bento-card p-0 overflow-hidden">
+<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code uppercase tracking-widest">TRY_IT // PICK_CHANGE_GEARS</h2>
+<span class="font-code text-[10px] uppercase opacity-70">Edit the code. Press RUN.</span>
+</div>
+<div class="p-sm">
+<div class="term-play" data-name="change_gears.js" data-code="tp-gears"></div>
+</div>
+</div>
+<script type="text/plain" id="tp-gears">
+// Pick change gears from the drawer. Ns = lead screw TPI.
+// Change Nc to the thread you want. Try 10, 13, or 27.
+var Ns = 8, Nc = 12;
+var drawer = [24, 28, 32, 36, 40, 44, 48, 54, 56, 64, 72];
+log('need driver/driven = ' + Ns + '/' + Nc);
+var pairs = [];
+for (var i = 0; i < drawer.length; i++)
+  for (var j = 0; j < drawer.length; j++)
+    if (drawer[i] * Nc === drawer[j] * Ns) pairs.push([drawer[i], drawer[j]]);
+if (!pairs.length) {
+  log('no simple pair in the drawer. compound gearing needed.');
+} else {
+  pairs.slice(0, 4).forEach(function (p) {
+    log('  driver ' + p[0] + 'T -> driven ' + p[1] + 'T');
+  });
+  // draw the first pair, radius proportional to teeth
+  var p = pairs[0], r1 = p[0] * 1.1, r2 = p[1] * 1.1;
+  var cx = 130, cy1 = 60 + r1 * 0.4, cy2 = cy1 + r1 * 0.9 + r2 * 0.9;
+  function drawGear(cy, r, n) {
+    ctx.strokeStyle = '#e6e1d7'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.9, 0, 7); ctx.stroke();
+    for (var k = 0; k < n; k++) {
+      var a = k / n * 2 * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r * 0.82, cy + Math.sin(a) * r * 0.82);
+      ctx.lineTo(cx + Math.cos(a) * r * 0.98, cy + Math.sin(a) * r * 0.98);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#8b939e'; ctx.font = '10px monospace';
+    ctx.fillText(n + 'T', cx - 8, cy + 3);
+  }
+  drawGear(cy1, r1, p[0]);
+  drawGear(cy2, r2, p[1]);
+}
+</script>
+
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim border-t border-on-background dark:border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-stretch h-xl">
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container p-2 h-full transition-all" href="courses.html">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase">COURSES</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="art-design.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+<span class="font-label-sm text-label-sm uppercase">ART</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm uppercase">LIBRARY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface dark:text-on-surface-variant p-2 hover:bg-surface-variant dark:hover:bg-surface-container-high transition-all" href="contact.html">
+<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
+<span class="font-label-sm text-label-sm uppercase">CONTACT</span>
+</a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="assets/sim-lathe.js"></script>
+<script src="assets/term-playground.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/reveal.js"></script>
+</body></html>
