@@ -63,6 +63,61 @@ body {
     }
 }
 
+/* ---------------------------------------------------------------------------
+   Mobile refinements. The bottom nav was removed (the hamburger now holds the
+   full site nav), so these handle the remaining small-screen issues:
+   typeset math overflow, crowded simulation stages, and cramped controls.
+   --------------------------------------------------------------------------- */
+
+/* Typeset math must never widen the page. Display equations scroll sideways
+   inside their own box instead of pushing the layout. Applies everywhere
+   (course notes AND the sim/study pages), not just .note-prose. */
+mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+@media (max-width: 640px) {
+    /* Interactive canvases are 16:9 on desktop, which is too short on a phone:
+       the HUD overlay swamps the drawing. Give them a taller 4:3 box so the
+       machine and the readout both have room. Only the interactive stages
+       carry BOTH hero-canvas and aspect-video, so the homepage hero and the
+       art figures are untouched. */
+    .hero-canvas.aspect-video {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* Control bars (any card that holds a range slider): stack each slider on
+       its own full-width row so it is actually draggable, while buttons keep
+       wrapping normally. */
+    .bento-card:has(input[type="range"]) {
+        row-gap: 10px;
+    }
+    .bento-card:has(input[type="range"]) > label {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .bento-card:has(input[type="range"]) label > input[type="range"] {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        margin-left: 10px;
+    }
+
+    /* Shrink the readout panel so it stops swamping the machine on a small
+       stage. It keeps its anchored corner; only the two anchors exist. */
+    .hero-canvas.aspect-video .absolute.border {
+        transform: scale(0.8);
+    }
+    .hero-canvas.aspect-video .absolute.border.left-0 {
+        transform-origin: top left;
+    }
+    .hero-canvas.aspect-video .absolute.border.right-0 {
+        transform-origin: top right;
+    }
+}
+
 /* Live-code terminal blocks (assets/term-playground.js).
    iTerm2-style dark window with a powerlevel10k-style prompt bar; students
    edit the JS and run it against the block's own canvas. Corners stay square
