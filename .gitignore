@@ -10,3 +10,6 @@ scans/
 
 # Note: hosted ebooks/handouts you DO want published go in assets/library/,
 # which is intentionally NOT ignored.
+
+# Local Netlify folder
+.netlify
