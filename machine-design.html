@@ -5,7 +5,6 @@
 <title>Machine Design · Mechanical Design &amp; Inverse Kinematics | Glyph Arts &amp; Technology</title>
 <meta name="description" content="Machine Design course: the basics of mechanical design (loads, machine elements, tolerances) through to forward and inverse kinematics of linkages and robot arms. Physics & engineering, taught hands-on."/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="assets/config.js"></script>
 <link href="assets/styles.css" rel="stylesheet"/>
 </head>
@@ -15,7 +14,7 @@
 <div class="mg-page flex h-16 items-center justify-between gap-md">
 <div class="flex items-center gap-sm">
 <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden -ml-2 p-2 text-on-surface hover:text-secondary transition-colors">
-<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
 </button>
 <a href="index.html" class="text-[17px] font-semibold tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
 </div>
@@ -68,9 +67,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
 <!-- Part A -->
 <div class="bento-card p-lg" id="part-a">
-<div class="flex items-center gap-sm mb-md">
-<span class="material-symbols-outlined text-secondary" data-icon="engineering">engineering</span>
-<h2 class="font-headline-md text-headline-md leading-none">Part A: Mechanical Design Basics</h2>
+<div class="flex items-center gap-sm mb-md"> <h2 class="font-headline-md text-headline-md leading-none">Part A: Mechanical Design Basics</h2>
 </div>
 <ol class="space-y-sm font-body-md text-body-md text-on-surface-variant">
 <li class="flex gap-sm border-b border-outline-variant pb-sm"><span class="font-code text-secondary">01</span> The design process: requirements, constraints, and design intent.</li>
@@ -83,9 +80,7 @@
 </div>
 <!-- Part B -->
 <div class="bento-card p-lg" id="part-b">
-<div class="flex items-center gap-sm mb-md">
-<span class="material-symbols-outlined text-secondary" data-icon="robot_2">robot_2</span>
-<h2 class="font-headline-md text-headline-md leading-none">Part B: Kinematics &amp; Inverse Kinematics</h2>
+<div class="flex items-center gap-sm mb-md"> <h2 class="font-headline-md text-headline-md leading-none">Part B: Kinematics &amp; Inverse Kinematics</h2>
 </div>
 <ol class="space-y-sm font-body-md text-body-md text-on-surface-variant">
 <li class="flex gap-sm border-b border-outline-variant pb-sm"><span class="font-code text-secondary">07</span> Rigid-body motion and degrees of freedom (DOF).</li>
@@ -99,9 +94,7 @@
 </div>
 <!-- Signature project -->
 <div class="bento-card p-lg">
-<div class="flex items-center gap-sm mb-sm">
-<span class="material-symbols-outlined text-secondary" data-icon="build_circle">build_circle</span>
-<h2 class="font-headline-md text-headline-md ">The Build</h2>
+<div class="flex items-center gap-sm mb-sm"> <h2 class="font-headline-md text-headline-md ">The Build</h2>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mb-md">Design and analyze a small articulated mechanism from start to end. Select the target motion. Set the sizes of the links and the joints. Select the machine elements. Then write the forward and inverse kinematics that drive the mechanism. The animated arm on our homepage uses this same math. At the end of the course, you will know the meaning of each joint angle in that readout.</p>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
@@ -121,45 +114,33 @@
 </div>
 <!-- Interactive simulations -->
 <div class="bento-card p-lg">
-<div class="flex items-center gap-sm mb-sm">
-<span class="material-symbols-outlined text-secondary" data-icon="animation">animation</span>
-<h2 class="font-headline-md text-headline-md ">Interactive Simulations</h2>
+<div class="flex items-center gap-sm mb-sm"> <h2 class="font-headline-md text-headline-md ">Interactive Simulations</h2>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mb-md">Operate the concepts. Do not only read them. The simulations use the same engine as the homepage arm.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
 <a href="sim-inverse-kinematics.html" class="border border-outline-variant p-md hover:bg-secondary hover:text-on-secondary transition-colors group">
 <div class="flex items-center justify-between mb-xs">
-<span class="font-label-md text-label-md font-bold">Inverse Kinematics</span>
-<span class="material-symbols-outlined text-[18px]" data-icon="open_in_full">open_in_full</span>
-</div>
+<span class="font-label-md text-label-md font-bold">Inverse Kinematics</span> </div>
 <p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">Drag a target. A two-link arm calculates its joint angles live, elbow-up or elbow-down.</p>
 </a>
 <a href="sim-four-bar-linkage.html" class="border border-outline-variant p-md hover:bg-secondary hover:text-on-secondary transition-colors group">
 <div class="flex items-center justify-between mb-xs">
-<span class="font-label-md text-label-md font-bold">Four-Bar Linkage</span>
-<span class="material-symbols-outlined text-[18px]" data-icon="open_in_full">open_in_full</span>
-</div>
+<span class="font-label-md text-label-md font-bold">Four-Bar Linkage</span> </div>
 <p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">Turn the crank on a 1-DOF Grashof linkage. The coupler point draws its curve.</p>
 </a>
 <a href="sim-lathe.html" class="border border-outline-variant p-md hover:bg-secondary hover:text-on-secondary transition-colors group">
 <div class="flex items-center justify-between mb-xs">
-<span class="font-label-md text-label-md font-bold">Lathe: Thread Cutting</span>
-<span class="material-symbols-outlined text-[18px]" data-icon="open_in_full">open_in_full</span>
-</div>
+<span class="font-label-md text-label-md font-bold">Lathe: Thread Cutting</span> </div>
 <p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">Pick a thread. The change gears turn at the true ratio and the tool cuts the true pitch. Explodes into 8 parts.</p>
 </a>
 <a href="sim-die-press.html" class="border border-outline-variant p-md hover:bg-secondary hover:text-on-secondary transition-colors group">
 <div class="flex items-center justify-between mb-xs">
-<span class="font-label-md text-label-md font-bold">Die Press + Flywheel</span>
-<span class="material-symbols-outlined text-[18px]" data-icon="open_in_full">open_in_full</span>
-</div>
+<span class="font-label-md text-label-md font-bold">Die Press + Flywheel</span> </div>
 <p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">Watch the flywheel slow at each punch. Real punch force and energy budget. Explodes into 7 parts.</p>
 </a>
 <a href="sim-arm-exploded.html" class="border border-outline-variant p-md hover:bg-secondary hover:text-on-secondary transition-colors group md:col-span-2">
 <div class="flex items-center justify-between mb-xs">
-<span class="font-label-md text-label-md font-bold">6-DOF Arm: Exploded View</span>
-<span class="material-symbols-outlined text-[18px]" data-icon="open_in_full">open_in_full</span>
-</div>
+<span class="font-label-md text-label-md font-bold">6-DOF Arm: Exploded View</span> </div>
 <p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-secondary">Open the arm into its 7 parts. Click each part to read its function, joint type, and DOF.</p>
 </a>
 </div>
@@ -196,19 +177,19 @@
 <div class="space-y-sm font-code text-code">
 <!-- TODO: replace PENDING_UPLOAD rows with real files as Jonathon uploads them -->
 <a href="machine-design-notes.html" class="flex items-center justify-between border border-outline-variant bg-surface-container px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
-<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="function">function</span> Ch.1 · Kinematics &amp; Mechanisms · Notes</span>
+<span class="flex items-center gap-sm"> Ch.1 · Kinematics &amp; Mechanisms · Notes</span>
 <span class="text-secondary group-hover:text-on-secondary text-[12px] font-bold">Live →</span>
 </a>
 <a href="machine-design-notes.html?doc=machine-design-ch2" class="flex items-center justify-between border border-outline-variant bg-surface-container px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
-<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="timeline">timeline</span> Ch.2 · Position Analysis &amp; Vector Loops · Notes</span>
+<span class="flex items-center gap-sm"> Ch.2 · Position Analysis &amp; Vector Loops · Notes</span>
 <span class="text-secondary group-hover:text-on-secondary text-[12px] font-bold">Live →</span>
 </a>
 <a href="machine-design-notes.html?doc=machine-design-ch3" class="flex items-center justify-between border border-outline-variant bg-surface-container px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
-<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="speed">speed</span> Ch.3 · Velocity Analysis · Notes</span>
+<span class="flex items-center gap-sm"> Ch.3 · Velocity Analysis · Notes</span>
 <span class="text-secondary group-hover:text-on-secondary text-[12px] font-bold">Live →</span>
 </a>
 <a href="machine-design-notes.html?doc=machine-design-ch4" class="flex items-center justify-between px-md py-sm hover:bg-secondary hover:text-on-secondary transition-colors group">
-<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary group-hover:text-on-secondary" data-icon="factory">factory</span> Ch.4 · Shop Kinematics: Reading the Old Machines · Notes</span>
+<span class="flex items-center gap-sm"> Ch.4 · Shop Kinematics: Reading the Old Machines · Notes</span>
 <span class="text-secondary group-hover:text-on-secondary text-[12px] font-bold">Live →</span>
 </a>
 <div class="flex items-center justify-between border border-outline-variant px-md py-sm">

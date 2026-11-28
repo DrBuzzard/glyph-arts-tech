@@ -10,7 +10,7 @@
      log(...)         prints to the block's console strip
      lib              { hsv2rgb, hex, TAU }
      anime            the real anime.js, wrapped so RUN cleans up old loops
-   Errors print in red; the p10k status segment shows ✔ time or ✗ error. */
+   Errors print in red; the p10k status segment shows OK time or ERR error. */
 (function () {
     var blocks = document.querySelectorAll('.term-play');
     if (!blocks.length) return;
@@ -41,7 +41,7 @@
             '<div class="term-prompt">' +
             '<span class="term-seg dir">~/glyph/art</span><span class="term-caret-sep a" style="border-left-color:#2a6fb0"></span>' +
             '<span class="term-seg git">⎇ main</span><span class="term-caret-sep b"></span>' +
-            '<span class="term-chevron">❯</span>' +
+            '<span class="term-chevron">></span>' +
             '<span class="term-status" id="tp-status-' + bi + '"></span>' +
             '</div>' +
             '<div class="grid grid-cols-1 md:grid-cols-[1fr_auto]">' +
@@ -50,7 +50,7 @@
             '</div>' +
             '<div class="term-console" aria-live="polite"></div>' +
             '<div class="term-actions">' +
-            '<button class="term-btn run">▶ Run</button>' +
+            '<button class="term-btn run">Run</button>' +
             '<button class="term-btn reset">Reset</button>' +
             '<span class="term-hint">⌘↩ / ctrl+enter runs</span>' +
             '</div>' +
@@ -93,11 +93,11 @@
                     print(Array.prototype.map.call(arguments, String).join(' '));
                 }, lib, typeof anime !== 'undefined' ? animeWrapped : undefined);
                 var ms = Math.max(1, Math.round(performance.now() - t0));
-                status.textContent = '✔ ' + ms + 'ms';
+                status.textContent = 'OK ' + ms + 'ms';
                 status.className = 'term-status ok';
             } catch (e) {
                 print(e.message, true);
-                status.textContent = '✗ error';
+                status.textContent = 'ERR error';
                 status.className = 'term-status err';
             }
         }
