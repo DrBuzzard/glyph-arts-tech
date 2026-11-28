@@ -150,7 +150,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
         if (hud.t2) hud.t2.textContent = fmt(((th2cur % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI));
         if (hud.t4) hud.t4.textContent = fmt(s.th4);
-        if (hud.mu) { hud.mu.textContent = Math.round(s.mu * R2D) + '°'; var m = s.mu * R2D; hud.mu.style.color = (m < 40 || m > 140) ? '#ba1a1a' : '#aa3000'; }
+        if (hud.mu) { hud.mu.textContent = Math.round(s.mu * R2D) + '°'; var m = s.mu * R2D; hud.mu.style.color = (m < 40 || m > 140) ? '#ba1a1a' : '#c25132'; }
         if (hud.dof) hud.dof.textContent = '1';
     }
 

@@ -5,7 +5,6 @@
 <title>Simulation · Die Press with Flywheel | Glyph Arts &amp; Technology</title>
 <meta name="description" content="Animated die press: slider-crank ram, punch force, and a flywheel that slows at each stroke, computed live. Explode the assembly into numbered parts. From the Machine Design notes, Chapter 4."/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="assets/config.js"></script>
 <link href="assets/styles.css" rel="stylesheet"/>
@@ -16,143 +15,97 @@
 </head>
 <body class="min-h-screen flex flex-col">
 <!-- TopAppBar -->
-<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
-<div class="flex justify-between items-center w-full px-margin h-xl">
+<header class="border-b border-outline-variant bg-surface">
+<div class="mg-page flex h-16 items-center justify-between gap-md">
 <div class="flex items-center gap-sm">
-<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden -ml-2 p-2 text-on-surface hover:text-secondary transition-colors">
 <span class="material-symbols-outlined" data-icon="menu">menu</span>
 </button>
-<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+<a href="index.html" class="text-[17px] font-semibold tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
 </div>
-<nav class="hidden lg:flex gap-lg">
-<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="courses.html">COURSES</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="art-design.html">ART</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="workshops.html">WORKSHOPS</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="library.html">LIBRARY</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="contact.html">CONTACT</a>
-<a class="text-secondary font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="https://glyphtech.io/" title="Glyph Technologies: the fabrication shop">GLYPH_TECH &#8599;</a>
+<nav class="hidden lg:flex items-center gap-lg text-[14px]" aria-label="Site">
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="courses.html">Courses</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="art-design.html">Art</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="workshops.html">Workshops</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="library.html">Library</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="about.html">About</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="contact.html">Contact</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="https://glyphtech.io/" title="Glyph Technologies: the fabrication shop">Glyph Technologies <span aria-hidden="true">&#8599;</span></a>
+<a class="ml-sm border border-on-surface px-md py-[7px] text-[13px] text-on-surface hover:bg-on-surface hover:text-surface transition-colors" href="interest.html">Join the interest list</a>
 </nav>
 </div>
-<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="index.html">HOME</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="digital-fab.html">DIGITAL_FAB</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="traditional-craft.html">TRADITIONAL_CRAFT</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
-<a class="block px-margin py-sm font-code text-code uppercase text-secondary hover:bg-secondary hover:text-on-secondary" href="https://glyphtech.io/">GLYPH_TECH &#8599;</a>
+<div id="mobileMenu" class="hidden lg:hidden border-t border-outline-variant bg-surface-bright">
+<nav class="mg-page py-sm text-[15px]" aria-label="Site">
+<a class="site-nav block py-sm border-b border-outline-variant" href="index.html">Home</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="courses.html">Courses</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="art-design.html">Art</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="workshops.html">Workshops</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="digital-fab.html">Digital fabrication</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="traditional-craft.html">Traditional craft</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="library.html">Library</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="about.html">About</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="contact.html">Contact</a>
+<a class="block py-sm border-b border-outline-variant" href="interest.html">Join the interest list</a>
+<a class="block py-sm text-on-surface-variant" href="https://glyphtech.io/">Glyph Technologies <span aria-hidden="true">&#8599;</span></a>
+</nav>
 </div>
 </header>
-<main class="flex-1 flex flex-col md:flex-row h-[calc(100dvh-48px)] overflow-hidden">
-<!-- Sidebar -->
-<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
-<div class="px-md mb-lg">
-<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
-<div class="h-[1px] bg-on-background w-full mt-xs"></div>
-</div>
-<nav class="flex-1 overflow-y-auto">
-<div class="flex flex-col">
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
-<span class="material-symbols-outlined" data-icon="home">home</span>
-                        HOME
-                    </a>
-<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="courses.html">
-<span class="material-symbols-outlined" data-icon="function">function</span>
-                        PHYSICS + ENG
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="art-design.html">
-<span class="material-symbols-outlined" data-icon="palette">palette</span>
-                        ART + DESIGN
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="digital-fab.html">
-<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
-                        DIGITAL_FAB
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
-<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
-                        TRADITIONAL_CRAFT
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="library.html">
-<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
-                        LIBRARY
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
-<span class="material-symbols-outlined" data-icon="info">info</span>
-                        ABOUT
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="contact.html">
-<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
-                        CONTACT
-                    </a>
-</div>
-</nav>
-<div class="px-md mt-auto pt-lg">
-<div class="border border-on-background p-sm bg-surface-container">
-<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
-<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
-<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
-</div>
-</div>
-</aside>
+<main class="flex-1">
 <!-- Content Canvas -->
-<div class="flex-1 overflow-y-auto technical-grid p-margin">
+<div class="mg-page py-10 md:py-14">
 <div class="max-w-4xl mx-auto space-y-gutter">
 <!-- Breadcrumb + header -->
 <div class="bento-card p-lg">
-<div class="flex items-center gap-xs font-code text-[10px] uppercase text-on-surface-variant mb-sm">
-<a class="hover:text-secondary" href="courses.html">/COURSES</a><span>/</span><a class="hover:text-secondary" href="machine-design.html">MACHINE_DESIGN</a><span>/</span><span class="text-on-surface">SIM_DIE_PRESS</span>
+<div class="flex items-center gap-xs font-code text-[12px] text-on-surface-variant mb-sm">
+<a class="hover:text-secondary" href="courses.html">Courses</a><span>/</span><a class="hover:text-secondary" href="machine-design.html">Machine design</a><span>/</span><span class="text-on-surface">Die press sim</span>
 </div>
-<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">Die Press: Slider-Crank + Flywheel</h1>
+<h1 class="font-headline-lg text-headline-lg mb-sm">Die Press: Slider-Crank + Flywheel</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">The machine from <a class="text-secondary underline" href="machine-design-notes.html?doc=machine-design-ch4">Chapter 4.4</a> and Woodworth&#39;s die books, running live. Watch the flywheel slow at each punch. Move the sliders. Open the assembly with EXPLODE.</p>
 </div>
 <!-- Simulation stage -->
 <div class="bento-card relative aspect-video overflow-hidden hero-canvas group">
 <canvas id="press-cv" class="absolute inset-0 w-full h-full" aria-label="Animated die press: flywheel, crank, pitman, ram, punch, stock strip, and die"></canvas>
-<div class="absolute top-0 left-0 m-md border border-on-background bg-surface/85 px-md py-sm font-code pointer-events-none">
-<div class="uppercase font-bold text-[11px] mb-xs">DIE_PRESS // LIVE_KINETICS</div>
-<div class="grid grid-cols-[auto_1fr] gap-x-md gap-y-[2px] text-[11px]">
+<div class="absolute top-0 left-0 m-md border border-outline-variant bg-surface/85 px-md py-sm font-code pointer-events-none">
+<div class=" font-bold text-[12px] mb-xs">Die press: live kinetics</div>
+<div class="grid grid-cols-[auto_1fr] gap-x-md gap-y-[2px] text-[12px]">
 <span class="text-on-surface-variant">FLYWHEEL</span><span class="text-secondary font-bold"><span id="pr-rpm">170</span> RPM</span>
-<span class="text-on-surface-variant">PUNCH F</span><span class="text-on-surface" id="pr-f">0 kN</span>
-<span class="text-on-surface-variant">WORK W</span><span class="text-on-surface" id="pr-w">0 J</span>
-<span class="text-on-surface-variant">SPEED DIP</span><span class="text-secondary font-bold" id="pr-dip">0%</span>
+<span class="text-on-surface-variant">Punch F</span><span class="text-on-surface" id="pr-f">0 kN</span>
+<span class="text-on-surface-variant">Work W</span><span class="text-on-surface" id="pr-w">0 J</span>
+<span class="text-on-surface-variant">Speed dip</span><span class="text-secondary font-bold" id="pr-dip">0%</span>
 <span class="text-on-surface-variant">STROKES/MIN</span><span class="text-on-surface" id="pr-spm">170</span>
 </div>
 <div class="mt-xs pt-xs border-t border-outline-variant">
-<div class="text-[9px] text-on-surface-variant uppercase">Flywheel speed</div>
-<svg width="120" height="14" aria-hidden="true"><path id="pr-spark" fill="none" stroke="#d43f00" stroke-width="1.5"></path></svg>
+<div class="text-[9px] text-on-surface-variant">Flywheel speed</div>
+<svg width="120" height="14" aria-hidden="true"><path id="pr-spark" fill="none" stroke="#c25132" stroke-width="1.5"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-0 right-0 m-md font-code text-[10px] uppercase text-on-surface-variant pointer-events-none bg-surface/70 px-sm py-xs">The dip in the sparkline is each punch</div>
+<div class="absolute bottom-0 right-0 m-md font-code text-[12px] text-on-surface-variant pointer-events-none bg-surface/70 px-sm py-xs">The dip in the sparkline is each punch</div>
 </div>
 <!-- Controls -->
 <div class="bento-card p-md flex flex-wrap items-center gap-md">
-<label class="flex items-center gap-sm font-code text-[10px] uppercase text-on-surface-variant">
+<label class="flex items-center gap-sm font-code text-[12px] text-on-surface-variant">
                     Speed <span class="text-secondary font-bold"><span id="pr-rpm-out">170</span> RPM</span>
-<input id="pr-rpm-s" type="range" min="60" max="240" value="170" class="w-32 accent-[#aa3000]"/></label>
-<label class="flex items-center gap-sm font-code text-[10px] uppercase text-on-surface-variant">
+<input id="pr-rpm-s" type="range" min="60" max="240" value="170" class="w-32 accent-[#c25132]"/></label>
+<label class="flex items-center gap-sm font-code text-[12px] text-on-surface-variant">
                     Stock <span class="text-secondary font-bold"><span id="pr-t-out">6</span> MM</span>
-<input id="pr-t-s" type="range" min="2" max="10" value="6" class="w-32 accent-[#aa3000]"/></label>
-<button id="pr-ex-btn" class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md uppercase border border-primary hover:bg-surface-bright hover:text-primary transition-colors active:translate-y-px">Explode / assemble</button>
-<label class="flex items-center gap-sm font-code text-[10px] uppercase text-on-surface-variant">
+<input id="pr-t-s" type="range" min="2" max="10" value="6" class="w-32 accent-[#c25132]"/></label>
+<button id="pr-ex-btn" class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md border border-primary hover:bg-surface-bright hover:text-primary transition-colors active:translate-y-px">Explode / assemble</button>
+<label class="flex items-center gap-sm font-code text-[12px] text-on-surface-variant">
                     Explode
-<input id="pr-ex-s" type="range" min="0" max="100" value="0" class="w-32 accent-[#aa3000]"/></label>
+<input id="pr-ex-s" type="range" min="0" max="100" value="0" class="w-32 accent-[#c25132]"/></label>
 </div>
 <!-- The math -->
 <div class="bento-card p-lg space-y-md">
-<h2 class="font-headline-md text-headline-md uppercase">The kinetics on screen</h2>
+<h2 class="font-headline-md text-headline-md ">The kinetics on screen</h2>
 <p class="font-body-md text-body-md text-on-surface">The punch force is the sheared area multiplied by the shear strength. The flywheel stores the energy and slows when the punch takes it:</p>
 <p class="font-body-md text-body-md text-on-surface">$$ F = \pi\,d\,t\,\tau, \qquad W \approx \tfrac{1}{2}F\,t, \qquad \tfrac{1}{2}I\left(\omega_1^2 - \omega_2^2\right) = W $$</p>
 <p class="font-body-md text-body-md text-on-surface-variant">The simulation integrates $I\,\dot{\omega} = T_m - F\,|dy/d\theta|$ each frame, with a small governor motor $T_m$. Make the stock thicker and the dip grows. Slow the press and the dip grows too, because the stored energy falls with $\omega^2$. <a class="text-secondary underline" href="machine-design-notes.html?doc=machine-design-ch4">Chapter 4.4</a> derives each equation. Woodworth&#39;s <a class="text-secondary underline" href="https://archive.org/details/punchesdiesandt00woodgoog" target="_blank" rel="noopener">Punches, Dies and Tools</a> (1907) shows the real machines.</p>
 </div>
 <!-- TRY_IT terminal -->
 <div class="bento-card p-0 overflow-hidden">
-<div class="bg-on-background text-on-primary px-md py-sm flex justify-between items-center">
-<h2 class="font-code text-code uppercase tracking-widest">TRY_IT // SIZE_A_FLYWHEEL</h2>
-<span class="font-code text-[10px] uppercase opacity-70">Edit the code. Press RUN.</span>
+<div class="border-b border-outline-variant px-md py-sm flex justify-between items-center">
+<h2 class="font-code text-code">Try it: size a flywheel</h2>
+<span class="font-code text-[12px] opacity-70">Edit the code. Press RUN.</span>
 </div>
 <div class="p-sm">
 <div class="term-play" data-name="press_energy.js" data-code="tp-press"></div>
@@ -161,10 +114,10 @@
 <script type="text/plain" id="tp-press">
 // Size a press flywheel. Change d (hole), t (stock), I, RPM.
 // Keep the speed dip under 20 percent.
-var d = 0.025, t = 0.006, tau = 350e6;   // meters, meters, Pa
-var I = 6.0, RPM = 170;                  // kg*m^2, rev/min
-var F = Math.PI * d * t * tau;           // shear force, N
-var W = 0.5 * F * t;                     // punch work, J
+var d = 0.025, t = 0.006, tau = 350e6;   · meters, meters, Pa
+var I = 6.0, RPM = 170;                  · kg*m^2, rev/min
+var F = Math.PI * d * t * tau;           · shear force, N
+var W = 0.5 * F * t;                     · punch work, J
 var w1 = RPM * 2 * Math.PI / 60;
 var E = 0.5 * I * w1 * w1;
 log('F = ' + (F / 1000).toFixed(1) + ' kN  (' + (F / 8896).toFixed(1) + ' US tons)');
@@ -183,12 +136,30 @@ function bar(x, val, max, label, color) {
 }
 var mx = Math.max(E, W) * 1.15;
 bar(50, E, mx, 'stored E', '#28c840');
-bar(150, W, mx, 'work W', '#d43f00');
+bar(150, W, mx, 'work W', '#c25132');
 </script>
 
 </div>
 </div>
 </main>
+<footer class="mt-16 border-t border-outline-variant">
+<div class="mg-page grid gap-md py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)] text-[14px]">
+<div>
+<div class="font-semibold tracking-tight">Glyph Arts <span class="text-secondary">+</span> Technology LLC</div>
+<p class="mt-xs max-w-[44ch] text-on-surface-variant">Hands-on physics, engineering and manufacturing education for the Southern Appalachians: Upstate SC, North Georgia, East Tennessee and Western North Carolina.</p>
+</div>
+<div class="text-on-surface-variant">
+<p class="mg-eyebrow mb-xs">Contact</p>
+<a class="underline underline-offset-[3px] hover:text-on-surface" href="mailto:contact@glyphtech.io">contact@glyphtech.io</a>
+<p class="mt-xs">Greer, South Carolina</p>
+</div>
+<div class="text-on-surface-variant">
+<p class="mg-eyebrow mb-xs">The shop</p>
+<a class="underline underline-offset-[3px] hover:text-on-surface" href="https://glyphtech.io/">Glyph Technologies <span aria-hidden="true">&#8599;</span></a>
+<p class="mt-xs">Custom fabrication and instant quotes.</p>
+</div>
+</div>
+</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 <script src="assets/sim-press.js"></script>
 <script src="assets/term-playground.js"></script>

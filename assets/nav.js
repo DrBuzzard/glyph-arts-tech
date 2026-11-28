@@ -22,6 +22,19 @@ if (menuToggle && mobileMenu) {
     });
 }
 
+// --- 1b. Mark the current page in the nav -----------------------------------
+(function () {
+    var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    document.querySelectorAll('a.site-nav').forEach(function (a) {
+        var target = (a.getAttribute('href') || '').toLowerCase();
+        if (target === here) {
+            a.setAttribute('aria-current', 'page');
+            a.classList.remove('text-on-surface-variant');
+            a.classList.add('text-on-surface', 'underline', 'underline-offset-[6px]', 'decoration-secondary');
+        }
+    });
+})();
+
 // --- 2. SHOP_LOG typing effect ----------------------------------------------
 const commandLine = document.querySelector('.shop-log-cursor');
 if (commandLine && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

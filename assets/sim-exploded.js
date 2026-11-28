@@ -218,10 +218,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     parts.forEach(function (p, i) {
         var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96;
         var c = cv.getContext('2d');
-        c.fillStyle = '#f9f9f9'; c.fillRect(8, 8, 80, 80);
-        c.strokeStyle = '#1b1b1b'; c.lineWidth = 5; c.strokeRect(8, 8, 80, 80);
-        c.font = '700 44px "JetBrains Mono", monospace';
-        c.fillStyle = '#1b1b1b'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#fffefa'; c.fillRect(8, 8, 80, 80);
+        c.strokeStyle = '#161b1e'; c.lineWidth = 5; c.strokeRect(8, 8, 80, 80);
+        c.font = '700 44px ui-monospace, Menlo, monospace';
+        c.fillStyle = '#161b1e'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(p.no, 48, 52);
         p.sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv) }));
         p.sprite.scale.setScalar(0.085);

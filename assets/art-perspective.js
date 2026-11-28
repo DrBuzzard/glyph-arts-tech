@@ -14,8 +14,8 @@
     var haveAnime = typeof anime !== 'undefined';
     var D2R = Math.PI / 180;
 
-    var INK = '#1b1b1b', MUTED = 'rgba(76,69,70,0.55)', GRID = 'rgba(76,69,70,0.30)',
-        ACCENT = '#aa3000', ACCENT_SOFT = 'rgba(170,48,0,0.22)', HOT = '#d43f00';
+    var INK = '#161b1e', MUTED = 'rgba(80,91,97,0.55)', GRID = 'rgba(80,91,97,0.30)',
+        ACCENT = '#c25132', ACCENT_SOFT = 'rgba(194,81,50,0.22)', HOT = '#c25132';
 
     // ---- Scene: a street of blocks (x across, y up, z into the distance) ----
     function box(x, z, w, d, h) {
@@ -164,12 +164,12 @@
             var vp = pair[0];
             if (!vp) return;
             if (vp[0] < -60 || vp[0] > cw + 60 || vp[1] < -60 || vp[1] > ch + 60) return;
-            cx2d.fillStyle = '#f9f9f9';
+            cx2d.fillStyle = '#fffefa';
             cx2d.strokeStyle = HOT;
             cx2d.lineWidth = 2;
             cx2d.fillRect(vp[0] - 5, vp[1] - 5, 10, 10);
             cx2d.strokeRect(vp[0] - 5, vp[1] - 5, 10, 10);
-            cx2d.font = '700 10px "JetBrains Mono", monospace';
+            cx2d.font = '700 10px ui-monospace, Menlo, monospace';
             cx2d.fillStyle = ACCENT;
             cx2d.fillText(pair[1], vp[0] + 9, vp[1] - 8);
         });
@@ -305,7 +305,7 @@
 
         var D = 2.7 + st.v * 77.3;
         var f = 105 * D / 2.7 * (h / 288 + 0.55);   // scale with panel height
-        octx.strokeStyle = '#1b1b1b';
+        octx.strokeStyle = '#161b1e';
         octx.lineWidth = 1.7;
         parts.forEach(function (b) {
             b.E.forEach(function (e) {
@@ -314,7 +314,7 @@
             });
         });
         // the two compared parallel edges, in the accent color
-        octx.strokeStyle = '#d43f00';
+        octx.strokeStyle = '#c25132';
         octx.lineWidth = 3;
         [probeA, probeB].forEach(function (e) {
             var a = project(e[0], D, f, w, h), c = project(e[1], D, f, w, h);
@@ -323,14 +323,14 @@
         // readout
         var ratio = edgeLen(probeB, D, f, w, h) / edgeLen(probeA, D, f, w, h);
         var mode = Math.abs(ratio - 1) < 0.005 ? 'PARALLEL / CAD' : 'PERSPECTIVE';
-        octx.font = '11px "JetBrains Mono", monospace';
-        octx.fillStyle = '#f9f9f9';
+        octx.font = '11px ui-monospace, Menlo, monospace';
+        octx.fillStyle = '#fffefa';
         var label = 'D ' + D.toFixed(1) + '  f ' + Math.round(f) + '  EDGE_RATIO ' + ratio.toFixed(3) + '  ' + mode;
         var tw = octx.measureText(label).width;
         octx.fillRect(10, h - 30, tw + 14, 20);
-        octx.strokeStyle = '#1b1b1b'; octx.lineWidth = 1;
+        octx.strokeStyle = '#161b1e'; octx.lineWidth = 1;
         octx.strokeRect(10, h - 30, tw + 14, 20);
-        octx.fillStyle = ratio > 0.995 ? '#aa3000' : '#1b1b1b';
+        octx.fillStyle = ratio > 0.995 ? '#c25132' : '#161b1e';
         octx.fillText(label, 17, h - 16);
     }
 

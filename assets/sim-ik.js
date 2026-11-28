@@ -173,7 +173,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
         if (hud.t2) hud.t2.textContent = fmtDeg(cur.th2);
         if (hud.tx) hud.tx.textContent = (tgt.x >= 0 ? '+' : '') + tgt.x.toFixed(2);
         if (hud.ty) hud.ty.textContent = (tgt.y >= 0 ? '+' : '') + tgt.y.toFixed(2);
-        if (hud.reach) { hud.reach.textContent = sol.reach; hud.reach.style.color = sol.reach === 'LIMIT' ? '#ba1a1a' : '#aa3000'; }
+        if (hud.reach) { hud.reach.textContent = sol.reach; hud.reach.style.color = sol.reach === 'LIMIT' ? '#ba1a1a' : '#c25132'; }
         if (hud.elbow) hud.elbow.textContent = elbow > 0 ? 'DOWN' : 'UP';
     }
 

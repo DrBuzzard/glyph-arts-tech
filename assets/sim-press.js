@@ -17,8 +17,8 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var haveAnime = typeof anime !== 'undefined';
 
-    var INK = '#1b1b1b', SOFT = '#4c4546', HAIR = '#cfc4c5',
-        ACCENT = '#aa3000', HOT = '#d43f00', PAPER = '#f9f9f9';
+    var INK = '#161b1e', SOFT = '#505b61', HAIR = '#c5cbcb',
+        ACCENT = '#c25132', HOT = '#c25132', PAPER = '#fffefa';
 
     // ---- Real physical parameters (SI) --------------------------------------
     var R = 0.055, L = 0.165;            // crank radius, pitman length (m)
@@ -212,7 +212,7 @@
 
         // callouts when exploded
         if (st.t > 0.25) {
-            g.font = '700 11px "JetBrains Mono", monospace';
+            g.font = '700 11px ui-monospace, Menlo, monospace';
             CALL.forEach(function (c, i) {
                 var eo = EXP[c[2]], side = eo[0] >= 0 ? 1 : -1;
                 var ax = eo[0] * st.t + (c[2] === 'fly' ? -60 : c[2] === 'frame' ? -130 : 0),
@@ -225,9 +225,9 @@
                 g.fillStyle = INK; g.textAlign = 'center';
                 g.fillText(c[0], b[0], b[1] - 8);
                 g.textAlign = side > 0 ? 'left' : 'right';
-                g.fillStyle = SOFT; g.font = '10px "JetBrains Mono", monospace';
+                g.fillStyle = SOFT; g.font = '10px ui-monospace, Menlo, monospace';
                 g.fillText(c[1], b[0] + side * 18, b[1] - 8);
-                g.font = '700 11px "JetBrains Mono", monospace';
+                g.font = '700 11px ui-monospace, Menlo, monospace';
             });
             g.textAlign = 'left';
         }

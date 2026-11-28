@@ -168,7 +168,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     for (var li = 0; li < 8; li++) {
         var cv = document.createElement('canvas'); cv.width = 64; cv.height = 32;
         var cx2 = cv.getContext('2d');
-        cx2.font = '700 20px "JetBrains Mono", monospace';
+        cx2.font = '700 20px ui-monospace, Menlo, monospace';
         cx2.fillStyle = '#6b625d'; cx2.textAlign = 'center';
         cx2.fillText(('00' + li * 45).slice(-3), 32, 24);
         var tex = new THREE.CanvasTexture(cv);

@@ -45,7 +45,7 @@
             wcx.arc(CX, CY, R_IN, a1, a0, true);
             wcx.fill();
         }
-        wcx.strokeStyle = '#1b1b1b'; wcx.lineWidth = 1.5;
+        wcx.strokeStyle = '#161b1e'; wcx.lineWidth = 1.5;
         wcx.beginPath(); wcx.arc(CX, CY, R_OUT, 0, 7); wcx.stroke();
         wcx.beginPath(); wcx.arc(CX, CY, R_IN, 0, 7); wcx.stroke();
         // arms: selected hue (solid) + harmony hues (dashed)
@@ -53,7 +53,7 @@
             var t = (angle - 90) * Math.PI / 180;
             wcx.beginPath();
             wcx.setLineDash(dashed ? [5, 4] : []);
-            wcx.strokeStyle = dashed ? '#4c4546' : '#1b1b1b';
+            wcx.strokeStyle = dashed ? '#505b61' : '#161b1e';
             wcx.lineWidth = dashed ? 1.5 : 2.5;
             wcx.moveTo(CX + (R_IN - 26) * Math.cos(t), CY + (R_IN - 26) * Math.sin(t));
             wcx.lineTo(CX + (R_OUT + 6) * Math.cos(t), CY + (R_OUT + 6) * Math.sin(t));
@@ -62,8 +62,8 @@
             var mx = CX + (R_IN + (R_OUT - R_IN) / 2) * Math.cos(t),
                 my = CY + (R_IN + (R_OUT - R_IN) / 2) * Math.sin(t);
             wcx.beginPath();
-            wcx.fillStyle = '#f9f9f9';
-            wcx.strokeStyle = '#1b1b1b'; wcx.lineWidth = 2;
+            wcx.fillStyle = '#fffefa';
+            wcx.strokeStyle = '#161b1e'; wcx.lineWidth = 2;
             wcx.rect(mx - 5, my - 5, 10, 10);
             wcx.fill(); wcx.stroke();
         }
@@ -74,7 +74,7 @@
         wcx.fillStyle = hex(hsv2rgb(st.h, 0.92, 0.85));
         wcx.arc(CX, CY, 34, 0, 7);
         wcx.fill();
-        wcx.strokeStyle = '#1b1b1b'; wcx.lineWidth = 1.5; wcx.stroke();
+        wcx.strokeStyle = '#161b1e'; wcx.lineWidth = 1.5; wcx.stroke();
     }
 
     var elH = document.getElementById('cw-h'), elHarm = document.getElementById('cw-harm'),
@@ -88,7 +88,7 @@
         var hues = [hue].concat(HARMS[st.harm].offs.map(function (o) { return hue + o; }));
         elSw.innerHTML = hues.map(function (hh, i) {
             return '<div style="width:44px;height:44px;background:' + hex(hsv2rgb(hh, 0.92, 0.85)) +
-                ';border:1px solid #1b1b1b' + (i === 0 ? ';outline:2px solid #aa3000;outline-offset:1px' : '') + '"></div>';
+                ';border:1px solid #161b1e' + (i === 0 ? ';outline:2px solid #c25132;outline-offset:1px' : '') + '"></div>';
         }).join('');
     }
 
@@ -223,11 +223,11 @@
         scx.ellipse(SCX - lx * 46, SCY + SR + 22, SR * 0.82, 15, 0, 0, 7);
         scx.fill();
         // ground line
-        scx.strokeStyle = '#cfc4c5';
+        scx.strokeStyle = '#c5cbcb';
         scx.beginPath(); scx.moveTo(10, SCY + SR + 22); scx.lineTo(SW - 10, SCY + SR + 22); scx.stroke();
         // light marker: small sun at the light azimuth
         var mx = SCX + Math.cos(arad) * (SR + 34), my = SCY - Math.sin(arad) * (SR + 34);
-        scx.strokeStyle = '#d43f00'; scx.lineWidth = 2;
+        scx.strokeStyle = '#c25132'; scx.lineWidth = 2;
         scx.beginPath(); scx.arc(mx, my, 7, 0, 7); scx.stroke();
         for (var k = 0; k < 8; k++) {
             var t = k / 8 * Math.PI * 2;
@@ -238,8 +238,8 @@
         }
         scx.lineWidth = 1;
         // labels: highlight + core shadow, in the mono voice
-        scx.font = '10px "JetBrains Mono", monospace';
-        scx.fillStyle = '#4c4546';
+        scx.font = '10px ui-monospace, Menlo, monospace';
+        scx.fillStyle = '#505b61';
         var hx = SCX + Math.cos(arad) * SR * 0.55, hy = SCY - Math.sin(arad) * SR * 0.55;
         scx.fillText('HIGHLIGHT', hx + (hx > SCX ? -68 : 8), hy - 6);
         var cx2 = SCX - Math.cos(arad) * SR * 0.8, cy2 = SCY + Math.sin(arad) * SR * 0.8;

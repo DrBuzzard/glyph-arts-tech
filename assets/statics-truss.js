@@ -14,8 +14,8 @@
     var svg = document.getElementById('truss-fig');
     if (!svg) return;
 
-    var INK = '#1b1b1b', ACCENT = '#aa3000', HOT = '#d43f00',
-        MUTED = '#4c4546', HAIR = '#cfc4c5', PAPER = '#f9f9f9';
+    var INK = '#161b1e', ACCENT = '#c25132', HOT = '#c25132',
+        MUTED = '#505b61', HAIR = '#c5cbcb', PAPER = '#fffefa';
 
     // Joints (SVG coords): A pin, B roller, D midspan, C apex
     var A = [52, 186], B = [268, 186], D = [160, 186], C = [160, 106];
@@ -59,7 +59,7 @@
         '<polygon points="' + B[0] + ',215 ' + (B[0] - 4.5) + ',224 ' + (B[0] + 4.5) + ',224" fill="' + ACCENT + '"/>' +
         '<line id="tr-rb-line" x1="' + B[0] + '" y1="224" x2="' + B[0] + '" y2="238" stroke="' + ACCENT + '" stroke-width="2.5"/>' +
         // sparse labels
-        '<g font-family="\'JetBrains Mono\', monospace" fill="' + MUTED + '" font-size="8">' +
+        '<g font-family="ui-monospace, Menlo, monospace" fill="' + MUTED + '" font-size="8">' +
         '<text x="' + (C[0] + 8) + '" y="62">W</text>' +
         '<text x="' + (A[0] - 26) + '" y="234">R_A</text>' +
         '<text x="' + (B[0] + 10) + '" y="234">R_B</text>' +
@@ -68,16 +68,16 @@
         '<text x="' + (C[0] - 16) + '" y="103">C</text>' +
         '</g>' +
         // readout panel (same voice as the FIG.01 arm HUD)
-        '<g font-family="\'JetBrains Mono\', monospace" fill="' + INK + '">' +
+        '<g font-family="ui-monospace, Menlo, monospace" fill="' + INK + '">' +
         '<rect x="8" y="8" width="130" height="96" fill="' + PAPER + '" fill-opacity="0.88" stroke="' + INK + '" stroke-width="1"/>' +
-        '<text x="14" y="22" font-size="9" font-weight="700" letter-spacing="0.5">KING_POST TRUSS</text>' +
-        '<text x="14" y="32" font-size="6.5" fill="' + MUTED + '">FIG.02 // METHOD_OF_JOINTS</text>' +
+        '<text x="14" y="22" font-size="9" font-weight="700" letter-spacing="0.5">King-post truss</text>' +
+        '<text x="14" y="32" font-size="6.5" fill="' + MUTED + '">Method of joints</text>' +
         '<line x1="14" y1="37" x2="132" y2="37" stroke="' + HAIR + '" stroke-width="0.75"/>' +
         '<text x="14" y="49" font-size="8">W<tspan id="tr-w" x="76" fill="' + HOT + '" font-weight="700">3.50</tspan><tspan x="112" font-size="6.5" fill="' + MUTED + '">kN</tspan></text>' +
-        '<text x="14" y="60" font-size="8">R_A=R_B<tspan id="tr-r" x="76" font-weight="700">1.75</tspan><tspan x="112" font-size="6.5" fill="' + MUTED + '">kN</tspan></text>' +
-        '<text x="14" y="71" font-size="8">RAFTER<tspan id="tr-fr" x="76" font-weight="700">-2.92</tspan><tspan x="112" font-size="6.5" fill="' + MUTED + '">(C)</tspan></text>' +
-        '<text x="14" y="82" font-size="8">CHORD<tspan id="tr-fc" x="76" fill="' + ACCENT + '" font-weight="700">+2.33</tspan><tspan x="112" font-size="6.5" fill="' + MUTED + '">(T)</tspan></text>' +
-        '<text x="14" y="93" font-size="8">POST<tspan x="76" font-weight="700">0.00</tspan><tspan x="98" font-size="5.5" fill="' + MUTED + '">ZERO-FORCE</tspan></text>' +
+        '<text x="14" y="60" font-size="8">R<tspan baseline-shift="sub" font-size="6">A</tspan>=R<tspan baseline-shift="sub" font-size="6">B</tspan><tspan id="tr-r" x="76" font-weight="700">1.75</tspan><tspan x="112" font-size="6.5" fill="' + MUTED + '">kN</tspan></text>' +
+        '<text x="14" y="71" font-size="8">Rafter<tspan id="tr-fr" x="76" font-weight="700">-2.92</tspan><tspan x="112" font-size="6.5" fill="' + MUTED + '">(C)</tspan></text>' +
+        '<text x="14" y="82" font-size="8">Chord<tspan id="tr-fc" x="76" fill="' + ACCENT + '" font-weight="700">+2.33</tspan><tspan x="112" font-size="6.5" fill="' + MUTED + '">(T)</tspan></text>' +
+        '<text x="14" y="93" font-size="8">Post<tspan x="76" font-weight="700">0.00</tspan><tspan x="98" font-size="5.5" fill="' + MUTED + '">zero force</tspan></text>' +
         '</g>' +
         '</g>';
 

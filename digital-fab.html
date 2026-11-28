@@ -5,142 +5,95 @@
 <title>Digital Fabrication · CNC, 3D Printing &amp; CAD | Glyph Arts &amp; Technology</title>
 <meta name="description" content="Digital fabrication workshops: CNC routing, 3D printing (FDM and resin), and CAD/CAM. Design on screen, then cut or print it for real."/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="assets/config.js"></script>
 <link href="assets/styles.css" rel="stylesheet"/>
 </head>
 <body class="min-h-screen flex flex-col">
 <!-- TopAppBar -->
-<header class="relative bg-surface dark:bg-surface-dim border-b border-on-background dark:border-outline-variant top-0 z-50">
-<div class="flex justify-between items-center w-full px-margin h-xl">
+<header class="border-b border-outline-variant bg-surface">
+<div class="mg-page flex h-16 items-center justify-between gap-md">
 <div class="flex items-center gap-sm">
-<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden active:translate-y-px p-1 hover:bg-secondary hover:text-on-secondary transition-colors duration-75">
+<button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden -ml-2 p-2 text-on-surface hover:text-secondary transition-colors">
 <span class="material-symbols-outlined" data-icon="menu">menu</span>
 </button>
-<a href="index.html" class="font-headline-md text-[20px] leading-none tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
+<a href="index.html" class="text-[17px] font-semibold tracking-tight text-on-surface">Glyph Arts <span class="text-secondary">+</span> Technology</a>
 </div>
-<nav class="hidden lg:flex gap-lg">
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="courses.html">COURSES</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="art-design.html">ART</a>
-<a class="text-secondary dark:text-secondary-fixed font-bold font-headline-md text-headline-md uppercase" href="workshops.html">WORKSHOPS</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="library.html">LIBRARY</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="about.html">ABOUT</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="contact.html">CONTACT</a>
-<a class="text-secondary font-headline-md text-headline-md uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-75" href="https://glyphtech.io/" title="Glyph Technologies: the fabrication shop">GLYPH_TECH &#8599;</a>
+<nav class="hidden lg:flex items-center gap-lg text-[14px]" aria-label="Site">
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="courses.html">Courses</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="art-design.html">Art</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="workshops.html">Workshops</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="library.html">Library</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="about.html">About</a>
+<a class="site-nav text-on-surface-variant hover:text-on-surface transition-colors" href="contact.html">Contact</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="https://glyphtech.io/" title="Glyph Technologies: the fabrication shop">Glyph Technologies <span aria-hidden="true">&#8599;</span></a>
+<a class="ml-sm border border-on-surface px-md py-[7px] text-[13px] text-on-surface hover:bg-on-surface hover:text-surface transition-colors" href="interest.html">Join the interest list</a>
 </nav>
 </div>
-<div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 z-40 border-b border-on-background bg-surface-bright dark:bg-surface-dim shadow-lg">
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="index.html">HOME</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="courses.html">COURSES</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="art-design.html">ART</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="workshops.html">WORKSHOPS</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="digital-fab.html">DIGITAL_FAB</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="traditional-craft.html">TRADITIONAL_CRAFT</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="library.html">LIBRARY</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="about.html">ABOUT</a>
-<a class="block px-margin py-sm font-code text-code uppercase border-b border-outline-variant hover:bg-secondary hover:text-on-secondary" href="contact.html">CONTACT</a>
-<a class="block px-margin py-sm font-code text-code uppercase text-secondary hover:bg-secondary hover:text-on-secondary" href="https://glyphtech.io/">GLYPH_TECH &#8599;</a>
+<div id="mobileMenu" class="hidden lg:hidden border-t border-outline-variant bg-surface-bright">
+<nav class="mg-page py-sm text-[15px]" aria-label="Site">
+<a class="site-nav block py-sm border-b border-outline-variant" href="index.html">Home</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="courses.html">Courses</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="art-design.html">Art</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="workshops.html">Workshops</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="digital-fab.html">Digital fabrication</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="traditional-craft.html">Traditional craft</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="library.html">Library</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="about.html">About</a>
+<a class="site-nav block py-sm border-b border-outline-variant" href="contact.html">Contact</a>
+<a class="block py-sm border-b border-outline-variant" href="interest.html">Join the interest list</a>
+<a class="block py-sm text-on-surface-variant" href="https://glyphtech.io/">Glyph Technologies <span aria-hidden="true">&#8599;</span></a>
+</nav>
 </div>
 </header>
-<main class="flex-1 flex flex-col md:flex-row h-[calc(100dvh-48px)] overflow-hidden">
-<!-- Sidebar -->
-<aside class="hidden md:flex flex-col h-full w-64 border-r border-on-background bg-surface-bright dark:bg-surface-dim py-lg shrink-0">
-<div class="px-md mb-lg">
-<span class="font-code text-code uppercase text-on-surface-variant opacity-50">COURSE_INDEX</span>
-<div class="h-[1px] bg-on-background w-full mt-xs"></div>
-</div>
-<nav class="flex-1 overflow-y-auto">
-<div class="flex flex-col">
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="index.html">
-<span class="material-symbols-outlined" data-icon="home">home</span>
-                        HOME
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="courses.html">
-<span class="material-symbols-outlined" data-icon="function">function</span>
-                        PHYSICS + ENG
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="art-design.html">
-<span class="material-symbols-outlined" data-icon="palette">palette</span>
-                        ART + DESIGN
-                    </a>
-<a class="bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container font-bold border-y border-on-background flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99] transition-all duration-75" href="digital-fab.html">
-<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
-                        DIGITAL_FAB
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="traditional-craft.html">
-<span class="material-symbols-outlined" data-icon="hardware">hardware</span>
-                        TRADITIONAL_CRAFT
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="library.html">
-<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
-                        LIBRARY
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="about.html">
-<span class="material-symbols-outlined" data-icon="info">info</span>
-                        ABOUT
-                    </a>
-<a class="text-on-surface dark:text-on-surface-variant hover:invert transition-all duration-75 flex items-center gap-sm px-md py-sm font-code text-code uppercase active:scale-[0.99]" href="contact.html">
-<span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span>
-                        CONTACT
-                    </a>
-</div>
-</nav>
-<div class="px-md mt-auto pt-lg">
-<div class="border border-on-background p-sm bg-surface-container">
-<p class="font-code text-[10px] leading-tight text-on-surface">Region: S_APPALACHIA</p>
-<p class="font-code text-[10px] leading-tight text-on-surface">SC / GA / TN / NC</p>
-<p class="font-code text-[10px] leading-tight text-on-surface">Status: COLLECTING_INTEREST</p>
-</div>
-</div>
-</aside>
+<main class="flex-1">
 <!-- Content Canvas -->
-<div class="flex-1 overflow-y-auto technical-grid p-margin">
-<div class="max-w-6xl mx-auto space-y-gutter">
+<div class="mg-page py-10 md:py-14">
+<div class="space-y-12 md:space-y-16">
 <!-- Breadcrumb + header -->
 <div class="bento-card p-lg">
-<div class="flex items-center gap-xs font-code text-[10px] uppercase text-on-surface-variant mb-sm">
-<a class="hover:text-secondary" href="workshops.html">/WORKSHOPS</a><span>/</span><span class="text-on-surface">DIGITAL_FAB</span>
+<div class="flex items-center gap-xs font-code text-[12px] text-on-surface-variant mb-sm">
+<a class="hover:text-secondary" href="workshops.html">/WORKSHOPS</a><span>/</span><span class="text-on-surface">Digital fabrication</span>
 </div>
-<h1 class="font-headline-lg text-headline-lg uppercase mb-sm">Digital Fabrication</h1>
+<h1 class="font-headline-lg text-headline-lg mb-sm">Digital Fabrication</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">The screen-to-part pipeline. Model with intent, generate toolpaths, and let the machine cut, carve, or print. These sessions pair the software with real runs on the router and the printers.</p>
 </div>
 <!-- Discipline cards -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
 <div class="bento-card p-lg flex flex-col" id="cnc">
 <span class="material-symbols-outlined text-secondary mb-sm" style="font-size:32px" data-icon="carpenter">carpenter</span>
-<h2 class="font-headline-md text-headline-md uppercase mb-sm leading-tight">CNC Routing</h2>
+<h2 class="font-headline-md text-headline-md mb-sm leading-tight">CNC Routing</h2>
 <p class="font-body-md text-body-md text-on-surface-variant mb-md">From workholding to the finish pass: cut signs, furniture parts, molds, and inlays on a full-size router.</p>
-<ul class="font-code text-xs text-on-surface-variant space-y-xs mt-auto">
-<li>&gt; Feeds, speeds &amp; bit selection</li>
-<li>&gt; Workholding &amp; zeroing</li>
-<li>&gt; 2D profiling to 3D carving</li>
+<ul class="list-disc pl-5 text-[14px] text-on-surface-variant space-y-xs mt-auto">
+<li>Feeds, speeds &amp; bit selection</li>
+<li>Workholding &amp; zeroing</li>
+<li>2D profiling to 3D carving</li>
 </ul>
 </div>
 <div class="bento-card p-lg flex flex-col" id="printing">
 <span class="material-symbols-outlined text-secondary mb-sm" style="font-size:32px" data-icon="deployed_code">deployed_code</span>
-<h2 class="font-headline-md text-headline-md uppercase mb-sm leading-tight">3D Printing</h2>
+<h2 class="font-headline-md text-headline-md mb-sm leading-tight">3D Printing</h2>
 <p class="font-body-md text-body-md text-on-surface-variant mb-md">FDM and resin. Slicing, supports, and material choice for parts that actually fit and hold up.</p>
-<ul class="font-code text-xs text-on-surface-variant space-y-xs mt-auto">
-<li>&gt; FDM vs. resin tradeoffs</li>
-<li>&gt; Orientation, supports, infill</li>
-<li>&gt; Tolerance &amp; post-processing</li>
+<ul class="list-disc pl-5 text-[14px] text-on-surface-variant space-y-xs mt-auto">
+<li>FDM vs. resin tradeoffs</li>
+<li>Orientation, supports, infill</li>
+<li>Tolerance &amp; post-processing</li>
 </ul>
 </div>
 <div class="bento-card p-lg flex flex-col" id="cadcam">
 <span class="material-symbols-outlined text-secondary mb-sm" style="font-size:32px" data-icon="draw">draw</span>
-<h2 class="font-headline-md text-headline-md uppercase mb-sm leading-tight">CAD / CAM</h2>
+<h2 class="font-headline-md text-headline-md mb-sm leading-tight">CAD / CAM</h2>
 <p class="font-body-md text-body-md text-on-surface-variant mb-md">Model a part with design intent, then post it to G-code for the router or slicer for the printer.</p>
-<ul class="font-code text-xs text-on-surface-variant space-y-xs mt-auto">
-<li>&gt; Parametric sketching</li>
-<li>&gt; Toolpaths &amp; post-processing</li>
-<li>&gt; From model to machine</li>
+<ul class="list-disc pl-5 text-[14px] text-on-surface-variant space-y-xs mt-auto">
+<li>Parametric sketching</li>
+<li>Toolpaths &amp; post-processing</li>
+<li>From model to machine</li>
 </ul>
 </div>
 </div>
 <!-- What you'll leave with -->
 <div class="bento-card p-lg">
-<h2 class="font-headline-md text-headline-md uppercase mb-md">What You Leave With</h2>
+<h2 class="font-headline-md text-headline-md mb-md">What You Leave With</h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter font-body-md text-body-md text-on-surface-variant">
 <p class="flex gap-sm"><span class="text-secondary font-code">01</span> A finished part you cut or printed yourself.</p>
 <p class="flex gap-sm"><span class="text-secondary font-code">02</span> A project file you can re-run at home or a makerspace.</p>
@@ -150,22 +103,40 @@
 <!-- CTA row -->
 <div class="bento-card p-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
 <div>
-<h3 class="font-headline-md text-headline-md uppercase mb-xs">Ready to make chips?</h3>
+<h3 class="font-headline-md text-headline-md mb-xs">Ready to make chips?</h3>
 <p class="font-body-md text-body-md text-on-surface-variant">Check upcoming dates or ask us to bring a session near you.</p>
 </div>
 <div class="flex gap-sm shrink-0">
-<a class="border border-on-background font-label-md text-label-md py-sm px-lg uppercase hover:bg-on-background hover:text-on-primary transition-colors" href="workshops.html#calendar">SEE_DATES</a>
-<a class="bg-secondary text-on-secondary font-label-md text-label-md py-sm px-lg uppercase border border-on-background hover:invert transition-colors" href="interest.html">INTEREST_LIST →</a>
+<a class="border border-outline-variant font-label-md text-label-md py-sm px-lg hover:bg-on-background hover:text-on-primary transition-colors" href="workshops.html#calendar">See dates</a>
+<a class="bg-secondary text-on-secondary font-label-md text-label-md py-sm px-lg border border-outline-variant hover:invert transition-colors" href="interest.html">Interest list →</a>
 </div>
 </div>
 <!-- Cross-link -->
 <a href="traditional-craft.html" class="bento-card p-md flex items-center justify-between group">
-<span class="font-code text-code uppercase text-on-surface-variant">Prefer fire and hammer?</span>
-<span class="font-label-md text-label-md uppercase text-secondary group-hover:translate-x-1 transition-transform">TRADITIONAL_CRAFT →</span>
+<span class="font-code text-code text-on-surface-variant">Prefer fire and hammer?</span>
+<span class="font-label-md text-label-md text-secondary group-hover:translate-x-1 transition-transform">Traditional craft →</span>
 </a>
 </div>
 </div>
 </main>
+<footer class="mt-16 border-t border-outline-variant">
+<div class="mg-page grid gap-md py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)] text-[14px]">
+<div>
+<div class="font-semibold tracking-tight">Glyph Arts <span class="text-secondary">+</span> Technology LLC</div>
+<p class="mt-xs max-w-[44ch] text-on-surface-variant">Hands-on physics, engineering and manufacturing education for the Southern Appalachians: Upstate SC, North Georgia, East Tennessee and Western North Carolina.</p>
+</div>
+<div class="text-on-surface-variant">
+<p class="mg-eyebrow mb-xs">Contact</p>
+<a class="underline underline-offset-[3px] hover:text-on-surface" href="mailto:contact@glyphtech.io">contact@glyphtech.io</a>
+<p class="mt-xs">Greer, South Carolina</p>
+</div>
+<div class="text-on-surface-variant">
+<p class="mg-eyebrow mb-xs">The shop</p>
+<a class="underline underline-offset-[3px] hover:text-on-surface" href="https://glyphtech.io/">Glyph Technologies <span aria-hidden="true">&#8599;</span></a>
+<p class="mt-xs">Custom fabrication and instant quotes.</p>
+</div>
+</div>
+</footer>
 <script src="assets/nav.js"></script>
 <script src="assets/reveal.js"></script>
 </body></html>

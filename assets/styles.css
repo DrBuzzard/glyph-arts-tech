@@ -1,42 +1,80 @@
 /* Shared custom styles for Glyph Arts & Technology.
-   Design tokens live in assets/config.js; this file is hand-written CSS. */
+   Tokens live in assets/config.js (Tailwind) and as --mg-* custom properties
+   here; this file is hand-written CSS following Hiero's DESIGN.md. */
 
+:root {
+    --mg-bg: #f5f4ef;
+    --mg-surface: #fffefa;
+    --mg-ink: #161b1e;
+    --mg-muted: #505b61;
+    --mg-hairline: #c5cbcb;
+    --mg-grid: #e3e6e3;
+    --mg-accent: #c25132;
+    --mg-signal: #176d74;
+    --mg-page-max: 1280px;
+    --mg-reading-max: 66ch;
+    --mg-sans: system-ui, -apple-system, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+    --mg-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html { background: var(--mg-bg); }
 body {
-    background-color: #f9f9f9;
-    color: #1b1b1b;
-    font-family: 'Geist', sans-serif;
-    min-height: max(884px, 100dvh);
+    background-color: var(--mg-bg);
+    color: var(--mg-ink);
+    font-family: var(--mg-sans);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--mg-ink);
+    outline-offset: 2px;
 }
 
 .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
 }
 
-/* Display serif (Fraunces) for headlines, the desktop nav, and the wordmark.
-   Forcing opsz to its max gives the dramatic thick/thin contrast of the
-   "Machine Age Modernism" reference even at smaller sizes; SOFT/WONK stay at 0
-   for the sharper, more modern cut. */
-.font-headline-lg,
-.font-headline-md,
-.font-headline-lg-mobile {
-    font-optical-sizing: auto;
-    font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+/* Headline classes keep their names from the old markup; they are now a
+   tight-tracked system sans (no webfont), per the design sheet. */
+.font-headline-lg, .font-headline-md, .font-headline-lg-mobile {
+    font-family: var(--mg-sans);
+    letter-spacing: -0.015em;
 }
 
-.technical-grid {
-    background-image: linear-gradient(#cfc4c5 1px, transparent 1px), linear-gradient(90deg, #cfc4c5 1px, transparent 1px);
-    background-size: 20px 20px;
-}
+/* Page frame: centred content column, 16px gutters on phones. */
+.mg-page { width: min(calc(100% - 40px), var(--mg-page-max)); margin-inline: auto; }
+@media (max-width: 767px) { .mg-page { width: calc(100% - 32px); } }
+.mg-copy { max-width: var(--mg-reading-max); }
+.mg-eyebrow { font: 500 12px/1.4 var(--mg-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mg-muted); white-space: nowrap; }
+.mg-micro { font: 400 12px/1.4 var(--mg-mono); color: var(--mg-muted); }
+.mg-rule { border-block-start: 1px solid var(--mg-hairline); }
+.mg-metric { font-variant-numeric: tabular-nums; }
 
+/* Neighbouring chips breathe. */
+.mg-eyebrow + .mg-eyebrow, .mg-eyebrow + .mg-micro, .mg-micro + .mg-micro, .mg-micro + .mg-eyebrow { margin-left: 12px; }
+
+/* Data ledger: aligned rows, no cards. */
+.mg-ledger { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mg-ledger thead th { text-align: left; font: 500 12px/1.4 var(--mg-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mg-muted); padding: 0 12px 8px 0; border-bottom: 1px solid var(--mg-ink); }
+.mg-ledger tbody td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--mg-hairline); vertical-align: top; min-height: 48px; }
+.mg-ledger th.num, .mg-ledger td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.mg-ledger th:last-child, .mg-ledger td:last-child { padding-right: 0; }
+.mg-ledger .mono { font-family: var(--mg-mono); font-size: 13px; }
+
+/* The old "technical grid" overlaid the whole page; the sheet forbids that.
+   Grids now live only inside figures (.hero-canvas). */
+.technical-grid { background-image: none; }
+
+/* A page-title card is not a card: the heading block sits on the canvas. */
+.bento-card:has(> h1), .bento-card:has(> .mg-eyebrow + h1) { border: 0; background: transparent; padding-left: 0; padding-right: 0; }
+
+/* Former bento cards: a hairline and a surface, no lift or hard shadow. */
 .bento-card {
-    border: 1px solid #1b1b1b;
-    background: #ffffff;
-    transition: transform 0.1s ease;
+    border: 1px solid var(--mg-hairline);
+    background: var(--mg-surface);
 }
-.bento-card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0px #1b1b1b;
-}
+.bento-card:hover { transform: none; box-shadow: none; }
 
 /* Reveal choreography (assets/reveal.js adds/removes these classes).
    Gated behind no-preference so reduced-motion users never see hidden state. */
@@ -125,7 +163,7 @@ mjx-container[display="true"] {
 .term-window {
     background: #16181d;
     border: 1px solid #1b1b1b;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--mg-mono);
 }
 .term-titlebar {
     display: flex; align-items: center; gap: 8px;
@@ -161,8 +199,8 @@ mjx-container[display="true"] {
 .term-editor {
     display: block; width: 100%;
     background: transparent; border: 0; resize: vertical;
-    color: #e6e1d7; caret-color: #d43f00;
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55;
+    color: #e6e1d7; caret-color: #c25132;
+    font-family: var(--mg-mono); font-size: 12px; line-height: 1.55;
     padding: 10px 12px; min-height: 11rem;
     white-space: pre; overflow-x: auto;
 }
@@ -184,7 +222,7 @@ mjx-container[display="true"] {
     padding: 8px 12px; border-top: 1px solid #23262c;
 }
 .term-btn {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em;
+    font-family: var(--mg-mono); font-size: 11px; letter-spacing: 0.06em;
     text-transform: uppercase; padding: 6px 14px; cursor: pointer;
     background: transparent; transition: background 75ms, color 75ms;
 }
@@ -222,8 +260,8 @@ mjx-container[display="true"] {
 /* Hero backdrop for the animated robot-arm wireframe: a faint dot grid so the
    line-art reads like a technical drawing. See assets/robot-arm.js. */
 .hero-canvas {
-    background-color: #f4f4f2;
-    background-image: radial-gradient(#cfc4c5 1px, transparent 1.4px);
+    background-color: var(--mg-surface);
+    background-image: radial-gradient(var(--mg-grid) 1px, transparent 1.4px);
     background-size: 16px 16px;
 }
 /* Robot strokes never take pointer events (the whole card is a link target). */
@@ -232,32 +270,28 @@ mjx-container[display="true"] {
 /* Rendered-Markdown notes (see machine-design-notes.html + notes/*.md).
    Styles the HTML that marked.js generates so it matches the site. */
 .note-prose h1 {
-    font-family: 'Fraunces', serif;
-    font-optical-sizing: auto;
-    font-variation-settings: 'opsz' 144;
-    text-transform: uppercase;
-    font-size: 32px; line-height: 1.1; letter-spacing: -0.02em;
+    font-family: var(--mg-sans);
+    font-weight: 600;
+    font-size: 36px; line-height: 1.1; letter-spacing: -0.02em;
     margin: 0 0 12px;
 }
 .note-prose h2 {
-    font-family: 'Fraunces', serif;
-    font-optical-sizing: auto;
-    font-variation-settings: 'opsz' 144;
-    text-transform: uppercase;
-    font-size: 24px; line-height: 1.15;
-    margin: 28px 0 10px; padding-top: 16px;
-    border-top: 1px solid #cfc4c5;
+    font-family: var(--mg-sans);
+    font-weight: 600;
+    font-size: 26px; line-height: 1.2; letter-spacing: -0.01em;
+    margin: 32px 0 10px; padding-top: 16px;
+    border-top: 1px solid var(--mg-hairline);
 }
 .note-prose h2:first-of-type { border-top: none; padding-top: 0; }
-.note-prose p { font-size: 16px; line-height: 1.6; margin: 0 0 12px; color: #1b1b1b; }
-.note-prose ul { list-style: disc; padding-left: 22px; margin: 0 0 12px; color: #4c4546; }
+.note-prose p { font-size: 16px; line-height: 1.6; margin: 0 0 12px; color: var(--mg-ink); max-width: var(--mg-reading-max); }
+.note-prose ul { list-style: disc; padding-left: 22px; margin: 0 0 12px; color: var(--mg-muted); max-width: var(--mg-reading-max); }
 .note-prose li { margin-bottom: 6px; }
 .note-prose strong { color: #1b1b1b; font-weight: 600; }
 .note-prose em { font-style: italic; }
-.note-prose a { color: #aa3000; text-decoration: underline; }
+.note-prose a { color: var(--mg-ink); text-decoration: underline; text-underline-offset: 3px; }
 .note-prose code {
-    font-family: 'JetBrains Mono', monospace; font-size: 13px;
-    background: #eeeeee; padding: 1px 5px; border: 1px solid #e2e2e2;
+    font-family: var(--mg-mono); font-size: 13px;
+    background: var(--mg-grid); padding: 1px 5px;
 }
-.note-prose hr { border: none; border-top: 1px solid #cfc4c5; margin: 24px 0; }
+.note-prose hr { border: none; border-top: 1px solid var(--mg-hairline); margin: 24px 0; }
 .note-prose mjx-container[display="true"] { margin: 14px 0; overflow-x: auto; overflow-y: hidden; }

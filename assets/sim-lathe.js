@@ -14,8 +14,8 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var haveAnime = typeof anime !== 'undefined';
 
-    var INK = '#1b1b1b', SOFT = '#4c4546', HAIR = '#cfc4c5',
-        ACCENT = '#aa3000', HOT = '#d43f00', PAPER = '#f9f9f9', METAL = '#e8e4de';
+    var INK = '#161b1e', SOFT = '#505b61', HAIR = '#c5cbcb',
+        ACCENT = '#c25132', HOT = '#c25132', PAPER = '#fffefa', METAL = '#e8e4de';
 
     // ---- Machine parameters --------------------------------------------------
     var NS = 8;                                  // lead screw TPI (South Bend)
@@ -82,7 +82,7 @@
         g.beginPath(); g.arc(a[0], a[1], 4 * scale, 0, 7);
         g.fillStyle = INK; g.fill();
         if (label) {
-            g.font = '10px "JetBrains Mono", monospace';
+            g.font = '10px ui-monospace, Menlo, monospace';
             g.fillStyle = SOFT; g.textAlign = 'center';
             g.fillText(label, a[0], a[1] + (r + 13) * scale);
             g.textAlign = 'left';
@@ -189,7 +189,7 @@
 
         // callouts when exploded
         if (st.t > 0.25) {
-            g.font = '700 11px "JetBrains Mono", monospace';
+            g.font = '700 11px ui-monospace, Menlo, monospace';
             var anchors = {
                 head: [-348, -60], gears: [-352, 20], chuck: [-252, -40], work: [-70, -40],
                 screw: [90, 108], car: [st.carX, 53], tail: [175, -20], bed: [-300, 50]
@@ -206,9 +206,9 @@
                 g.fillStyle = INK; g.textAlign = 'center';
                 g.fillText(c[0], b[0], b[1] - 8);
                 g.textAlign = side > 0 ? 'left' : 'right';
-                g.fillStyle = SOFT; g.font = '10px "JetBrains Mono", monospace';
+                g.fillStyle = SOFT; g.font = '10px ui-monospace, Menlo, monospace';
                 g.fillText(c[1], b[0] + side * 18, b[1] - 8);
-                g.font = '700 11px "JetBrains Mono", monospace';
+                g.font = '700 11px ui-monospace, Menlo, monospace';
             });
             g.textAlign = 'left';
         }
